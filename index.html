@@ -137,7 +137,55 @@ h1,h2,h3,.stat b{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
 .contact .wrap{position:relative}
 .contact .btn.primary{background:linear-gradient(92deg,#3b6dff,#7c3aed);border-color:transparent;color:#fff}
 @media (prefers-color-scheme:dark){.contact .btn.primary{color:#fff}}
-@media (prefers-reduced-motion:reduce){.glow{animation:none}.track i,.node,.card{transition:none}}
+/* --- Premium polish: scroll-reveal --- */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal-right.visible{opacity:1;transform:none}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.reveal-scale.visible{opacity:1;transform:none}
+
+/* --- Premium polish: area card hover --- */
+.area{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease}
+.area:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.1)}
+@media (prefers-color-scheme:dark){.area:hover{box-shadow:0 16px 48px rgba(0,0,0,.35)}}
+
+/* --- Premium polish: skill tag hover --- */
+.tags span{transition:background .25s ease,transform .25s ease,box-shadow .25s ease;cursor:default}
+.tags span:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(59,109,255,.18);background:var(--accent);color:#fff}
+
+/* --- Premium polish: button hover --- */
+.btn{transition:all .3s cubic-bezier(.16,1,.3,1)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 6px 20px rgba(59,109,255,.2)}
+.btn.primary:hover,.btn.primary:focus-visible{box-shadow:0 8px 28px rgba(91,77,255,.4)}
+.hero .btn.primary:hover,.hero .btn.primary:focus-visible{box-shadow:0 10px 32px rgba(91,77,255,.5)}
+
+/* --- Premium polish: stat counter glow --- */
+.stat{transition:transform .3s ease}
+.stat:hover{transform:translateY(-3px)}
+.stat:hover b{filter:brightness(1.15)}
+
+/* --- Premium polish: job entry hover --- */
+.job{transition:background .3s ease;border-radius:12px;padding:24px}
+.job:hover{background:var(--accent-soft)}
+
+/* --- Premium polish: item hover --- */
+.item{transition:transform .3s ease;border-radius:8px;padding:12px 16px;margin-left:-16px;margin-right:-16px}
+.item:hover{transform:translateX(6px)}
+
+/* --- Premium polish: section heading underline --- */
+section:not(.hero):not(.process):not(.contact) h2{position:relative;display:inline-block}
+section:not(.hero):not(.process):not(.contact) h2::after{content:"";position:absolute;left:0;bottom:-6px;width:48px;height:3px;border-radius:2px;background:linear-gradient(92deg,#3b6dff,#9b5cff);transition:width .4s cubic-bezier(.16,1,.3,1)}
+section:not(.hero):not(.process):not(.contact) h2:hover::after{width:100%}
+
+/* --- Premium polish: nav link underline animation --- */
+nav .links a{position:relative}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);border-radius:1px;transition:width .3s cubic-bezier(.16,1,.3,1)}
+nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
+
+@media (prefers-reduced-motion:reduce){.glow{animation:none}.track i,.node,.card{transition:none}.reveal,.reveal-left,.reveal-right,.reveal-scale{opacity:1;transform:none;transition:none}.area,.tags span,.btn,.stat,.job,.item{transition:none}}
 </style>
 </head>
 <body>
@@ -160,16 +208,16 @@ h1,h2,h3,.stat b{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
   <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
   <div class="wrap">
     <h1>Saikat Sarkar</h1>
-    <div class="title">Business Analyst · Product &amp; Project Management</div>
+    <div class="title">Business Analyst \u00b7 Product &amp; Project Management</div>
     <p>Business Analyst at Brain Station 23 (nopStation), working on enterprise software and eCommerce products for international clients. I gather and analyse requirements, write user stories and product specifications, and coordinate sprints, UAT and releases with Product Owners, Engineering, QA and Design.</p>
     <div class="actions">
-      <a class="btn primary" href="resume.html">View resume</a>
+      <a class="btn primary" href="resume.html">View Resume</a>
       <a class="btn" href="mailto:saikatsarkarjoy@gmail.com">Email</a>
       <a class="btn" href="https://www.linkedin.com/in/saikat28/">LinkedIn</a>
       <a class="btn" href="https://github.com/Saikat428">GitHub</a>
     </div>
     <div class="meta"><span>Dhaka, Bangladesh (UTC+6)</span><span>saikatsarkarjoy@gmail.com</span><span>English: IELTS 7.0 (C1)</span></div>
-    <div class="stats">
+    <div class="stats reveal" style="transition-delay:.15s">
       <div class="stat"><b>15+</b><span>client software projects</span></div>
       <div class="stat"><b>20+</b><span>commercial product launches</span></div>
       <div class="stat"><b>~20%</b><span>faster releases</span></div>
@@ -180,19 +228,19 @@ h1,h2,h3,.stat b{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
 
 <section class="alt" id="focus">
   <div class="wrap">
-    <h2>Areas of focus</h2>
+    <h2 class="reveal">Areas of focus</h2>
     <div class="areas">
-      <div class="area"><h3>Business analysis</h3><ul>
+      <div class="area reveal-scale" style="transition-delay:.05s"><h3>Business analysis</h3><ul>
         <li>Requirements elicitation and analysis</li>
         <li>User stories, acceptance criteria and product specifications</li>
         <li>Business process and workflow analysis</li>
         <li>Scope and change management</li></ul></div>
-      <div class="area"><h3>Product management</h3><ul>
+      <div class="area reveal-scale" style="transition-delay:.15s"><h3>Product management</h3><ul>
         <li>Product discovery with stakeholders</li>
         <li>Competitor and market research</li>
         <li>PRDs, epics and backlog prioritisation</li>
         <li>KPI tracking after launch</li></ul></div>
-      <div class="area"><h3>Project management</h3><ul>
+      <div class="area reveal-scale" style="transition-delay:.25s"><h3>Project management</h3><ul>
         <li>Agile/Scrum sprint and release planning</li>
         <li>Milestone, risk and dependency tracking</li>
         <li>UAT, acceptance validation and release readiness</li>
@@ -203,9 +251,9 @@ h1,h2,h3,.stat b{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
 
 <section id="experience">
   <div class="wrap">
-    <h2>Experience</h2>
-    <div class="job">
-      <div class="when"><strong>Business Analyst</strong><a href="https://brainstation-23.com/">Brain Station 23</a> (nopStation)<br>Dhaka, Bangladesh<br>Sep 2025 – Present</div>
+    <h2 class="reveal">Experience</h2>
+    <div class="job reveal-left">
+      <div class="when"><strong>Business Analyst</strong><a href="https://brainstation-23.com/">Brain Station 23</a> (nopStation)<br>Dhaka, Bangladesh<br>Sep 2025 \u2013 Present</div>
       <ul>
         <li>Supported delivery of 15+ international client software projects and 20+ commercial product launches in Agile/Scrum.</li>
         <li>Ran product discovery through stakeholder discussions, workflow analysis, and competitor and market research; findings informed feature prioritisation and roadmap decisions.</li>
@@ -213,12 +261,12 @@ h1,h2,h3,.stat b{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
         <li>Prioritised backlogs with Product Owners by business value, risk and delivery capacity.</li>
         <li>Planned and tracked sprints, releases and milestones in Jira and Trello, and flagged risks, dependencies and scope changes early.</li>
         <li>Introduced a structured delivery and action-tracking process in Jira; projects then finished about 15% under estimated hours.</li>
-        <li>Ran UAT with QA, catching about 10–20 defects per release before client sign-off, then handed releases over with release notes, walkthroughs and user guides.</li>
+        <li>Ran UAT with QA, catching about 10\u201320 defects per release before client sign-off, then handed releases over with release notes, walkthroughs and user guides.</li>
         <li>Built KPI dashboards in SQL, Power BI and Google Analytics 4 to track funnel conversion, feature adoption and delivery velocity.</li>
         <li>Wrote 5+ case studies and 20+ technical articles and feature pages, used by the sales team in client pitches.</li>
       </ul>
     </div>
-    <div class="job">
+    <div class="job reveal-left" style="transition-delay:.1s">
       <div class="when"><strong>Research Assistant</strong>Daffodil International University<br>Dhaka, Bangladesh</div>
       <ul>
         <li>Research in an AI-in-healthcare group under Saiful Islam, Assistant Professor.</li>
@@ -246,12 +294,12 @@ h1,h2,h3,.stat b{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
 
 <section id="skills">
   <div class="wrap">
-    <h2>Skills and tools</h2>
+    <h2 class="reveal">Skills and tools</h2>
     <div class="skills">
-      <div><h3>Analysis and product</h3><div class="tags"><span>Requirements gathering</span><span>User stories</span><span>Acceptance criteria</span><span>Process mapping</span><span>Product discovery</span><span>PRDs</span><span>Backlog prioritisation</span><span>Market research</span></div></div>
-      <div><h3>Delivery</h3><div class="tags"><span>Agile / Scrum</span><span>Sprint planning</span><span>Release planning</span><span>Risk tracking</span><span>UAT</span><span>Stakeholder management</span><span>Documentation</span></div></div>
-      <div><h3>Technical foundation</h3><div class="tags"><span>SDLC</span><span>APIs</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>C / C++</span><span>Django</span><span>Flask</span><span>nopCommerce</span><span>Git / GitHub</span></div></div>
-      <div><h3>Tools</h3><div class="tags"><span>Jira</span><span>Jira Product Discovery</span><span>Trello</span><span>Figma</span><span>draw.io</span><span>Power BI</span><span>Excel</span><span>Microsoft Office</span><span>Google Analytics 4</span><span>Canva</span><span>Odoo ERP</span><span>Lovable</span></div></div>
+      <div class="reveal" style="transition-delay:.05s"><h3>Analysis and product</h3><div class="tags"><span>Requirements gathering</span><span>User stories</span><span>Acceptance criteria</span><span>Process mapping</span><span>Product discovery</span><span>PRDs</span><span>Backlog prioritisation</span><span>Market research</span></div></div>
+      <div class="reveal" style="transition-delay:.1s"><h3>Delivery</h3><div class="tags"><span>Agile / Scrum</span><span>Sprint planning</span><span>Release planning</span><span>Risk tracking</span><span>UAT</span><span>Stakeholder management</span><span>Documentation</span></div></div>
+      <div class="reveal" style="transition-delay:.15s"><h3>Technical foundation</h3><div class="tags"><span>SDLC</span><span>APIs</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>C / C++</span><span>Django</span><span>Flask</span><span>nopCommerce</span><span>Git / GitHub</span></div></div>
+      <div class="reveal" style="transition-delay:.2s"><h3>Tools</h3><div class="tags"><span>Jira</span><span>Jira Product Discovery</span><span>Trello</span><span>Figma</span><span>draw.io</span><span>Power BI</span><span>Excel</span><span>Microsoft Office</span><span>Google Analytics 4</span><span>Canva</span><span>Odoo ERP</span><span>Lovable</span></div></div>
     </div>
   </div>
 </section>
@@ -259,24 +307,23 @@ h1,h2,h3,.stat b{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
 <section class="alt" id="more">
   <div class="wrap two">
     <div>
-      <h2>Projects</h2>
+      <h2 class="reveal">Projects</h2>
       <div class="item"><h3>Requirements and discovery assistants</h3><p>Prompt-based tools I use to turn client notes into draft user stories and acceptance criteria, compare competitor features, and structure discovery findings. I review every output before use.</p></div>
       <div class="item"><h3>Bone fracture detection</h3><p>X-ray classification web app; DenseNet201 reached 99.89% accuracy on 10,000+ images.</p></div>
       <div class="item"><h3>Water quality potability prediction</h3><p>Machine-learning classification pipeline with interpretable visualisations.</p></div>
     </div>
     <div>
-      <h2>Education</h2>
-      <div class="item"><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Daffodil International University, 2020 – 2024</p><p class="sub">CGPA 3.60 / 4.00 · Merit Scholarship</p><p class="sub">Relevant coursework: System Analysis and Design, Database, Algorithms, Networking, Artificial Intelligence, Machine Learning, Big Data and IoT</p></div>
-      <div class="item"><h3>Higher Secondary Certificate (HSC)</h3><p>Trust College, 2016 – 2018</p><p class="sub">GPA 4.33 / 5.00 · Science</p></div>
-      <div class="item"><h3>Leadership and activities</h3><p>Regional Ambassador, International Youth Summit &amp; Budget Olympiad Bangladesh</p><p>Assistant Secretary, DIU Computer &amp; Programming Club</p><p>Champion, Intra College Cricket 2017 · 1st Runner-up, Football 2018</p></div>
-      <div class="item"><h3>Languages</h3><p>English (IELTS Academic 7.0, CEFR C1) · Bangla (native)</p></div>
+      <h2 class="reveal">Education</h2>
+      <div class="item"><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Daffodil International University, 2020 \u2013 2024</p><p class="sub">CGPA 3.60 / 4.00 \u00b7 Merit Scholarship</p><p class="sub">Relevant coursework: System Analysis and Design, Database, Algorithms, Networking, Artificial Intelligence, Machine Learning, Big Data and IoT</p></div>
+      <div class="item"><h3>Leadership and activities</h3><p>Regional Ambassador, International Youth Summit &amp; Budget Olympiad Bangladesh</p><p>Assistant Secretary, DIU Computer &amp; Programming Club</p><p>Champion, Intra College Cricket 2017 \u00b7 1st Runner-up, Football 2018</p></div>
+      <div class="item"><h3>Languages</h3><p>English (IELTS Academic 7.0, CEFR C1) \u00b7 Bangla (native)</p></div>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
+    <h2 class="reveal">Contact</h2>
     <p>Email is the best way to reach me: saikatsarkarjoy@gmail.com</p>
     <div class="actions">
       <a class="btn primary" href="mailto:saikatsarkarjoy@gmail.com">Email</a>
@@ -286,7 +333,7 @@ h1,h2,h3,.stat b{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
     </div>
   </div>
 </section>
-<footer><div class="wrap">© 2026 Saikat Sarkar</div></footer>
+<footer><div class="wrap">\u00a9 2026 Saikat Sarkar</div></footer>
 <script>
 {
 const steps=[...document.querySelectorAll('.fstep')],bar=document.getElementById('bar'),flow=document.getElementById('flow');
@@ -299,6 +346,27 @@ flow.addEventListener('mouseleave',()=>{paused=false});
 show(still?steps.length-1:0);
 if(!still)timer=setInterval(tick,2600);
 addEventListener('resize',()=>show(cur));
+}
+</script>
+<script>
+/* Scroll-reveal observer */
+{
+const mo=matchMedia('(prefers-reduced-motion: reduce)');
+if(!mo.matches){
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>obs.observe(el));
+}
+}
+/* Stat counter animation */
+{
+const mo=matchMedia('(prefers-reduced-motion: reduce)');
+if(!mo.matches){
+const stats=document.querySelectorAll('.stat b');
+let animated=false;
+const animate=()=>{if(animated)return;animated=true;stats.forEach(el=>{const raw=el.textContent;const num=parseFloat(raw);if(isNaN(num))return;const prefix=raw.match(/^[^0-9]*/)[0];const suffix=raw.match(/[^0-9]*$/)[0];const isFloat=raw.includes('.');const dur=1200;const start=performance.now();const step=t=>{const p=Math.min((t-start)/dur,1);const ease=1-Math.pow(1-p,3);const v=isFloat?(num*ease).toFixed(0):Math.round(num*ease);el.textContent=prefix+v+suffix};requestAnimationFrame(function f(t){step(t);if((t-start)<dur)requestAnimationFrame(f);else el.textContent=raw})})};
+const sObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){animate();sObs.disconnect()}})},{threshold:.3});
+const sb=document.querySelector('.stats');if(sb)sObs.observe(sb);
+}
 }
 </script>
 </body>
