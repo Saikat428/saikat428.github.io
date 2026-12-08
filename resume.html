@@ -24,11 +24,13 @@ ul{margin:4px 0 0;padding-left:16px}
 li{margin-bottom:3px}
 .role{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
 .role b{color:var(--ink)}
+.role b a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+ul + .role{margin-top:14px}
 .role span{color:var(--muted)}
 .sk p{margin-bottom:3px}
 .sk b{color:var(--ink)}
 @media(max-width:640px){.page{padding:24px 18px}}
-@media print{body{background:#fff;font-size:11.2px;line-height:1.42}h1{font-size:22px}h2{margin:11px 0 5px;font-size:11.5px}li{margin-bottom:1px}.contact{font-size:11px}.bar{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}@page{size:A4;margin:11mm 13mm}}
+@media print{body{background:#fff;font-size:11.2px;line-height:1.42}h1{font-size:22px}h2{margin:11px 0 5px;font-size:11.5px}li{margin-bottom:1px}.contact{font-size:11px}.bar{display:none}.page{box-shadow:none;margin:0;padding:11mm 13mm;max-width:none}@page{size:A4;margin:0}}
 </style>
 </head>
 <body>
@@ -45,7 +47,7 @@ li{margin-bottom:3px}
   <p>Requirements gathering and analysis · User stories and acceptance criteria · Product discovery and market research · Backlog prioritisation · Sprint and release planning · Risk and dependency tracking · Scope and change management · UAT and release readiness · Stakeholder management · KPI reporting</p>
 
   <h2>Professional experience</h2>
-  <div class="role"><b>Business Analyst, Brain Station 23 (nopStation)</b><span>Dhaka, Bangladesh · Sep 2025 – Present</span></div>
+  <div class="role"><b>Business Analyst, <a href="https://brainstation-23.com/">Brain Station 23</a> (nopStation)</b><span>Dhaka, Bangladesh · Sep 2025 – Present</span></div>
   <ul>
     <li>Supported delivery of 15+ international client software projects and 20+ commercial product launches in Agile/Scrum.</li>
     <li>Ran product discovery through stakeholder discussions, workflow analysis, and competitor and market research to inform prioritisation and roadmap decisions.</li>
