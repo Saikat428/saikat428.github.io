@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--alt:#f6f8fb;--ink:#0f1c2e;--text:#334155;--muted:#64748b;--line:#e2e8f0;--navy:#1e3a5f;--accent:#2b6cb0;--accent-soft:#e8f0f9}
+:root{--bg:#ffffff;--alt:#f6f8fb;--ink:#0f1c2e;--text:#334155;--muted:#64748b;--line:#e2e8f0;--navy:#1e3a5f;--accent:#2563eb;--accent-soft:#e6eefc}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1720;--alt:#141e2a;--ink:#e6edf5;--text:#c3cfdc;--muted:#8a9bb0;--line:#243244;--navy:#9cc0e8;--accent:#7fb0e6;--accent-soft:#1a2a3d}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -94,6 +94,22 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--accent)}
 .contact .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
 @media (prefers-color-scheme:dark){.contact{background:#16283e}.contact .btn.primary{color:#16283e}}
 footer{padding:22px max(5vw,20px);font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,#1b3556 0%,#24548c 100%);color:#d6e2f0;padding-bottom:clamp(48px,6vw,72px)}
+.hero h1{color:#fff}
+.hero .title{color:#8fc1ff}
+.hero p{color:#d6e2f0}
+.hero .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .btn:hover,.hero .btn:focus-visible{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero .btn.primary{background:#fff;color:#1b3556;border-color:#fff}
+.hero .meta{color:#b3c6dc}
+.hero .stats{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+.hero .stat{border-color:rgba(255,255,255,.2)!important}
+.hero .stat b{color:#fff}
+.hero .stat span{color:#b3c6dc}
+.area{border-top:3px solid var(--accent)}
+.step::before{background:var(--accent)}
+.tags span{color:var(--navy);font-weight:500}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#112136 0%,#1a3a62 100%)}.hero .btn.primary{color:#112136}}
 </style>
 </head>
 <body>
