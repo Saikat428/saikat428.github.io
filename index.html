@@ -180,6 +180,23 @@ section:not(.hero):not(.process):not(.contact) h2{position:relative;display:inli
 section:not(.hero):not(.process):not(.contact) h2::after{content:"";position:absolute;left:0;bottom:-6px;width:48px;height:3px;border-radius:2px;background:linear-gradient(92deg,#3b6dff,#9b5cff);transition:width .4s cubic-bezier(.16,1,.3,1)}
 section:not(.hero):not(.process):not(.contact) h2:hover::after{width:100%}
 
+/* --- Publications grid --- */
+.pubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pub{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .3s ease}
+.pub:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.1);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){.pub:hover{box-shadow:0 16px 48px rgba(0,0,0,.35)}}
+.pub h3{font-size:16px;margin-bottom:8px;color:var(--ink);line-height:1.35}
+.pub .pub-meta{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pub .pub-meta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.pub .pub-desc{font-size:14px;color:var(--text);margin:0;flex:1}
+.pub .pub-link{margin-top:14px;font-size:13px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
+.pub .pub-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s ease}
+.pub:hover .pub-link svg{transform:translateX(3px)}
+.pub::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:12px 12px 0 0;background:linear-gradient(92deg,#3de0ff,#3b6dff,#9b5cff);opacity:0;transition:opacity .3s ease}
+.pub{position:relative;overflow:hidden}
+.pub:hover::before{opacity:1}
+@media(max-width:760px){.pubs{grid-template-columns:minmax(0,1fr)}}
+
 /* --- Premium polish: nav link underline animation --- */
 nav .links a{position:relative}
 nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);border-radius:1px;transition:width .3s cubic-bezier(.16,1,.3,1)}
@@ -198,6 +215,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
       <a href="#experience">Experience</a>
       <a href="#process">Process</a>
       <a href="#skills">Skills</a>
+      <a href="#publications">Blog</a>
       <a href="#contact">Contact</a>
       <a href="resume.html">Resume</a>
     </div>
@@ -208,7 +226,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
   <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
   <div class="wrap">
     <h1>Saikat Sarkar</h1>
-    <div class="title">Business Analyst · Product &amp; Project Management</div>
+    <div class="title">Business Analyst &#183; Product &amp; Project Management</div>
     <p>Business Analyst at Brain Station 23 (nopStation), working on enterprise software and eCommerce products for international clients. I gather and analyse requirements, write user stories and product specifications, and coordinate sprints, UAT and releases with Product Owners, Engineering, QA and Design.</p>
     <div class="actions">
       <a class="btn primary" href="resume.html">View Resume</a>
@@ -253,7 +271,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
   <div class="wrap">
     <h2 class="reveal">Experience</h2>
     <div class="job reveal-left">
-      <div class="when"><strong>Business Analyst</strong><a href="https://brainstation-23.com/">Brain Station 23</a> (nopStation)<br>Dhaka, Bangladesh<br>Sep 2025 – Present</div>
+      <div class="when"><strong>Business Analyst</strong><a href="https://brainstation-23.com/">Brain Station 23</a> (nopStation)<br>Dhaka, Bangladesh<br>Sep 2025 &#8211; Present</div>
       <ul>
         <li>Supported delivery of 15+ international client software projects and 20+ commercial product launches in Agile/Scrum.</li>
         <li>Ran product discovery through stakeholder discussions, workflow analysis, and competitor and market research; findings informed feature prioritisation and roadmap decisions.</li>
@@ -261,7 +279,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
         <li>Prioritised backlogs with Product Owners by business value, risk and delivery capacity.</li>
         <li>Planned and tracked sprints, releases and milestones in Jira and Trello, and flagged risks, dependencies and scope changes early.</li>
         <li>Introduced a structured delivery and action-tracking process in Jira; projects then finished about 15% under estimated hours.</li>
-        <li>Ran UAT with QA, catching about 10–20 defects per release before client sign-off, then handed releases over with release notes, walkthroughs and user guides.</li>
+        <li>Ran UAT with QA, catching about 10&#8211;20 defects per release before client sign-off, then handed releases over with release notes, walkthroughs and user guides.</li>
         <li>Built KPI dashboards in SQL, Power BI and Google Analytics 4 to track funnel conversion, feature adoption and delivery velocity.</li>
         <li>Wrote 5+ case studies and 20+ technical articles and feature pages, used by the sales team in client pitches.</li>
       </ul>
@@ -304,6 +322,39 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
   </div>
 </section>
 
+<section class="alt" id="publications">
+  <div class="wrap">
+    <h2 class="reveal">Publications</h2>
+    <p style="margin-bottom:28px;color:var(--muted);font-size:15px">Technical articles published on the <a href="https://www.nop-station.com/blog" target="_blank" rel="noopener">nopStation Blog</a></p>
+    <div class="pubs">
+      <a class="pub reveal-scale" style="transition-delay:.05s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-wales" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Wales</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>May 20, 2026</div>
+        <p class="pub-desc">Wales as an emerging UK eCommerce hub, covering Cardiff's tech scene, Swansea's logistics strengths, and what platform Welsh retailers need to scale.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:.1s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-leeds" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Leeds</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>May 18, 2026</div>
+        <p class="pub-desc">Leeds as a northern England eCommerce centre, examining multichannel needs, performance demands, and post-Brexit compliance for local businesses.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:.15s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-birmingham" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Birmingham</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>May 12, 2026</div>
+        <p class="pub-desc">Birmingham's growth as a digital commerce hub and how its B2B and direct-to-consumer brands are scaling on multichannel platforms.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:.2s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-edinburgh" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Edinburgh</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>May 12, 2026</div>
+        <p class="pub-desc">Edinburgh as Scotland's eCommerce centre, covering fintech integration, seasonal demand patterns, and post-Brexit compliance needs.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="more">
   <div class="wrap two">
     <div>
@@ -314,9 +365,9 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
     </div>
     <div>
       <h2 class="reveal">Education</h2>
-      <div class="item"><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Daffodil International University, 2020 – 2024</p><p class="sub">CGPA 3.60 / 4.00 · Merit Scholarship</p><p class="sub">Relevant coursework: System Analysis and Design, Database, Algorithms, Networking, Artificial Intelligence, Machine Learning, Big Data and IoT</p></div>
-      <div class="item"><h3>Leadership and activities</h3><p>Regional Ambassador, International Youth Summit &amp; Budget Olympiad Bangladesh</p><p>Assistant Secretary, DIU Computer &amp; Programming Club</p><p>Champion, Intra College Cricket 2017 · 1st Runner-up, Football 2018</p></div>
-      <div class="item"><h3>Languages</h3><p>English (IELTS Academic 7.0, CEFR C1) · Bangla (native)</p></div>
+      <div class="item"><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Daffodil International University, 2020 &#8211; 2024</p><p class="sub">CGPA 3.60 / 4.00 &#183; Merit Scholarship</p><p class="sub">Relevant coursework: System Analysis and Design, Database, Algorithms, Networking, Artificial Intelligence, Machine Learning, Big Data and IoT</p></div>
+      <div class="item"><h3>Leadership and activities</h3><p>Regional Ambassador, International Youth Summit &amp; Budget Olympiad Bangladesh</p><p>Assistant Secretary, DIU Computer &amp; Programming Club</p><p>Champion, Intra College Cricket 2017 &#183; 1st Runner-up, Football 2018</p></div>
+      <div class="item"><h3>Languages</h3><p>English (IELTS Academic 7.0, CEFR C1) &#183; Bangla (native)</p></div>
     </div>
   </div>
 </section>
@@ -333,7 +384,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
     </div>
   </div>
 </section>
-<footer><div class="wrap">© 2026 Saikat Sarkar</div></footer>
+<footer><div class="wrap">&#169; 2026 Saikat Sarkar</div></footer>
 <script>
 {
 const steps=[...document.querySelectorAll('.fstep')],bar=document.getElementById('bar'),flow=document.getElementById('flow');
