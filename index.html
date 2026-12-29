@@ -230,6 +230,11 @@ section:not(.hero):not(.process):not(.contact) h2:hover::after{width:100%}
 .case .pub-link svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s ease}
 .case:hover .pub-link svg{transform:translateX(3px)}
 @media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.case .case-img{min-height:0;aspect-ratio:16/9}.case .case-body{padding:24px}}
+/* Case image fills the full card height (no empty space under the image) */
+.case .case-img-wrap{position:relative;min-height:320px;align-self:stretch}
+.case .case-img{position:absolute;inset:0;min-height:0;height:100%}
+@media(max-width:860px){.case .case-img-wrap{min-height:0;aspect-ratio:16/9}}
+
 
 /* --- Premium polish: nav link underline animation --- */
 nav .links a{position:relative}
