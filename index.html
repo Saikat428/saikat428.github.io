@@ -236,6 +236,43 @@ section:not(.hero):not(.process):not(.contact) h2:hover::after{width:100%}
 @media(max-width:860px){.case .case-img-wrap{min-height:0;aspect-ratio:16/9}}
 
 
+
+/* --- Academic & research projects --- */
+.proj-lead{margin:0 0 28px;color:var(--muted);font-size:15px}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:18px;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .3s ease}
+.proj::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(92deg,#3de0ff,#3b6dff,#9b5cff)}
+.proj:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(0,0,0,.12);border-color:var(--accent)}
+.proj-main{flex:1;display:flex;flex-direction:column}
+.proj-kind{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.proj h3{font-size:18px;line-height:1.3;margin-bottom:10px}
+.proj p{font-size:14.5px;margin:0 0 14px;max-width:none}
+.proj-tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.proj-tech span{font-size:12.5px;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--navy);font-weight:500}
+.proj-side{display:flex;flex-direction:column;gap:16px}
+.proj-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.proj-metrics div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--alt)}
+.proj-metrics b{display:block;font-family:"Hanken Grotesk",Inter,sans-serif;font-size:22px;line-height:1.1;background:linear-gradient(92deg,#3b6dff,#9b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.proj-metrics span{font-size:12.5px;color:var(--muted)}
+.proj-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.proj-link svg{width:16px;height:16px;fill:currentColor}
+.proj-link svg:last-child{fill:none;stroke:currentColor;stroke-width:2;width:14px;height:14px;transition:transform .25s ease}
+.proj-link:hover svg:last-child{transform:translateX(3px)}
+.proj-note{font-size:13px;color:var(--muted)}
+.proj-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:stretch;padding:30px}
+.proj-featured h3{font-size:22px}
+.proj-featured .proj-side{justify-content:space-between}
+.proj-featured .proj-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.proj-featured .proj-metrics b{font-size:26px}
+@media(max-width:860px){.projs{grid-template-columns:minmax(0,1fr)}.proj-featured{grid-template-columns:minmax(0,1fr);gap:18px;padding:26px}}
+.edu{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.edu-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px}
+.alt .edu-card,.edu-card{background:var(--alt)}
+.edu-card h3{font-size:17px;margin-bottom:8px}
+.edu-card p{font-size:14.5px;margin:0 0 6px}
+.edu-card .sub{color:var(--muted);font-size:14px}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+
 /* --- Premium polish: nav link underline animation --- */
 nav .links a{position:relative}
 nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);border-radius:1px;transition:width .3s cubic-bezier(.16,1,.3,1)}
@@ -254,6 +291,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
       <a href="#experience">Experience</a>
       <a href="#process">Process</a>
       <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
       <a href="#publications">Blog</a>
       <a href="#case-studies">Case Studies</a>
       <a href="#contact">Contact</a>
@@ -322,6 +360,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
         <li>Ran UAT with QA, catching about 10–20 defects per release before client sign-off, then handed releases over with release notes, walkthroughs and user guides.</li>
         <li>Built KPI dashboards in SQL, Power BI and Google Analytics 4 to track funnel conversion, feature adoption and delivery velocity.</li>
         <li>Wrote 5+ case studies and 20+ technical articles and feature pages, used by the sales team in client pitches.</li>
+        <li>Built prompt-based requirements and discovery assistants that turn client notes into draft user stories and acceptance criteria, compare competitor features, and structure discovery findings; every output is reviewed before use.</li>
       </ul>
     </div>
     <div class="job reveal-left" style="transition-delay:.1s">
@@ -488,19 +527,82 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
   </div>
 </section>
 
-<section class="alt" id="more">
-  <div class="wrap two">
-    <div>
-      <h2 class="reveal">Academic &amp; Research Projects</h2>
-      <div class="item"><h3>Requirements and discovery assistants</h3><p>Prompt-based tools I use to turn client notes into draft user stories and acceptance criteria, compare competitor features, and structure discovery findings. I review every output before use.</p></div>
-      <div class="item"><h3>Bone fracture detection</h3><p>X-ray classification web app; DenseNet201 reached 99.89% accuracy on 10,000+ images.</p></div>
-      <div class="item"><h3>Water quality potability prediction</h3><p>Machine-learning classification pipeline with interpretable visualisations.</p></div>
+<section class="alt" id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Academic &amp; Research Projects</h2>
+    <p class="proj-lead">Research, coursework and prototype projects from my Computer Science studies. Each GitHub project has a full README with method, results and setup.</p>
+    <div class="projs">
+      <article class="proj proj-featured reveal-scale" style="transition-delay:.05s">
+        <div class="proj-main">
+          <div class="proj-kind">Deep learning research · Medical imaging</div>
+          <h3>Bone Fracture Detection from X-ray Images</h3>
+          <p>Compared a custom CNN with six transfer-learning models (DenseNet201, InceptionV3, VGG16, ResNet50, MobileNetV3Small, EfficientNetB0) on 9,493 fracture and non-fracture X-rays, using one shared evaluation pipeline: accuracy, classification report, confusion matrix and ROC/AUC.</p>
+          <div class="proj-tech"><span>TensorFlow / Keras</span><span>Transfer learning</span><span>CNN</span><span>scikit-learn</span><span>Google Colab GPU</span></div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-metrics"><div><b>99.47%</b><span>DenseNet201 test accuracy</span></div><div><b>0.9999</b><span>ROC AUC</span></div><div><b>7</b><span>architectures compared</span></div></div>
+          <a class="proj-link" href="https://github.com/Saikat428/DEEP-LEARNNG-PROJECT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="proj reveal-scale" style="transition-delay:.05s">
+        <div class="proj-main">
+          <div class="proj-kind">Big data · Healthcare analytics</div>
+          <h3>ICU Patient Survival Prediction with Apache Spark</h3>
+          <p>Distributed PySpark pipeline that cleans ICU records (imputation, Z-score and IQR outlier analysis), explores them with Spark SQL and predicts in-hospital mortality with MLlib.</p>
+          <div class="proj-tech"><span>Apache Spark</span><span>PySpark MLlib</span><span>Spark SQL</span></div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-metrics"><div><b>92.2%</b><span>GBT accuracy</span></div><div><b>4</b><span>MLlib models</span></div></div>
+          <a class="proj-link" href="https://github.com/Saikat428/Big-data-iot-project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="proj reveal-scale" style="transition-delay:.1s">
+        <div class="proj-main">
+          <div class="proj-kind">Product prototype · Food delivery</div>
+          <h3>QuickDispatch &amp; ReSale System</h3>
+          <p>Product concept that turns last-minute order cancellations into discounted "QuickDeals", with customer, restaurant and rider views and revenue-recovery dashboards.</p>
+          <div class="proj-tech"><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>shadcn/ui</span></div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-metrics"><div><b>3</b><span>user roles</span></div><div><b>4</b><span>screens</span></div></div>
+          <a class="proj-link" href="https://github.com/Saikat428/QuickDispatch-ReSale-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="proj reveal-scale" style="transition-delay:.05s">
+        <div class="proj-main">
+          <div class="proj-kind">Machine learning · Coursework</div>
+          <h3>Data Science &amp; Machine Learning with Python</h3>
+          <p>Seven notebooks covering the full workflow: Python basics, scaling, encoding, linear regression, decision trees and KNN, with metrics such as precision, recall, specificity and F1 calculated by hand.</p>
+          <div class="proj-tech"><span>pandas</span><span>scikit-learn</span><span>Seaborn</span></div>
+        </div>
+        <div class="proj-side">
+          <div class="proj-metrics"><div><b>90.4%</b><span>KNN accuracy</span></div><div><b>0.895</b><span>regression R²</span></div></div>
+          <a class="proj-link" href="https://github.com/Saikat428/Data-Science-and-Machine-learning-with-Python" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="proj reveal-scale" style="transition-delay:.1s">
+        <div class="proj-main">
+          <div class="proj-kind">Machine learning · Coursework</div>
+          <h3>Water Quality Potability Prediction</h3>
+          <p>Machine-learning classification pipeline that predicts whether water is safe to drink, with interpretable visualisations of the drivers.</p>
+          <div class="proj-tech"><span>Python</span><span>Classification</span><span>Data visualisation</span></div>
+        </div>
+        <div class="proj-side">
+          
+          <span class="proj-note">Coursework · code not published</span>
+        </div>
+      </article>
     </div>
-    <div>
-      <h2 class="reveal">Education</h2>
-      <div class="item"><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Daffodil International University, 2020 – 2024</p><p class="sub">CGPA 3.60 / 4.00 · Merit Scholarship</p><p class="sub">Relevant coursework: System Analysis and Design, Database, Algorithms, Networking, Artificial Intelligence, Machine Learning, Big Data and IoT</p></div>
-      <div class="item"><h3>Leadership and activities</h3><p>Regional Ambassador, International Youth Summit &amp; Budget Olympiad Bangladesh</p><p>Assistant Secretary, DIU Computer &amp; Programming Club</p><p>Champion, Intra College Cricket 2017 · 1st Runner-up, Football 2018</p></div>
-      <div class="item"><h3>Languages</h3><p>English (IELTS Academic 7.0, CEFR C1) · Bangla (native)</p></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2 class="reveal">Education</h2>
+    <div class="edu">
+      <div class="edu-card reveal-scale" style="transition-delay:.05s"><div class="proj-kind">Degree</div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Daffodil International University, 2020 – 2024</p><p class="sub">CGPA 3.60 / 4.00 · Merit Scholarship</p><p class="sub">Relevant coursework: System Analysis and Design, Database, Algorithms, Networking, Artificial Intelligence, Machine Learning, Big Data and IoT</p></div>
+      <div class="edu-card reveal-scale" style="transition-delay:.1s"><div class="proj-kind">Leadership</div><h3>Leadership and activities</h3><p>Regional Ambassador, International Youth Summit &amp; Budget Olympiad Bangladesh</p><p>Assistant Secretary, DIU Computer &amp; Programming Club</p><p>Champion, Intra College Cricket 2017 · 1st Runner-up, Football 2018</p></div>
+      <div class="edu-card reveal-scale" style="transition-delay:.15s"><div class="proj-kind">Languages</div><h3>Languages</h3><p>English (IELTS Academic 7.0, CEFR C1)</p><p>Bangla (native)</p></div>
     </div>
   </div>
 </section>
