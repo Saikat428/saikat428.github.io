@@ -181,7 +181,8 @@ section:not(.hero):not(.process):not(.contact) h2::after{content:"";position:abs
 section:not(.hero):not(.process):not(.contact) h2:hover::after{width:100%}
 
 /* --- Publications grid --- */
-.pubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:960px){.pubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pub{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .3s ease}
 .pub:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.1);border-color:var(--accent)}
 @media (prefers-color-scheme:dark){.pub:hover{box-shadow:0 16px 48px rgba(0,0,0,.35)}}
@@ -325,30 +326,72 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
 <section class="alt" id="publications">
   <div class="wrap">
     <h2 class="reveal">Publications</h2>
-    <p style="margin-bottom:28px;color:var(--muted);font-size:15px">Technical articles published on the <a href="https://www.nop-station.com/blog" target="_blank" rel="noopener">nopStation Blog</a></p>
+    <p style="margin-bottom:28px;color:var(--muted);font-size:15px">11 market research articles on eCommerce development across the UK, North America, Australia and Southeast Asia, published on the <a href="https://www.nop-station.com/blog" target="_blank" rel="noopener">nopStation Blog</a></p>
     <div class="pubs">
-      <a class="pub reveal-scale" style="transition-delay:.05s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-wales" target="_blank" rel="noopener">
+      <a class="pub reveal-scale" style="transition-delay:0.05s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-wales" target="_blank" rel="noopener">
         <h3>Top 5 eCommerce Development Companies in Wales</h3>
         <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>May 20, 2026</div>
         <p class="pub-desc">Wales as an emerging UK eCommerce hub, covering Cardiff's tech scene, Swansea's logistics strengths, and what platform Welsh retailers need to scale.</p>
         <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
-      <a class="pub reveal-scale" style="transition-delay:.1s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-leeds" target="_blank" rel="noopener">
+      <a class="pub reveal-scale" style="transition-delay:0.10s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-leeds" target="_blank" rel="noopener">
         <h3>Top 5 eCommerce Development Companies in Leeds</h3>
         <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>May 18, 2026</div>
         <p class="pub-desc">Leeds as a northern England eCommerce centre, examining multichannel needs, performance demands, and post-Brexit compliance for local businesses.</p>
         <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
-      <a class="pub reveal-scale" style="transition-delay:.15s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-birmingham" target="_blank" rel="noopener">
+      <a class="pub reveal-scale" style="transition-delay:0.15s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-birmingham" target="_blank" rel="noopener">
         <h3>Top 5 eCommerce Development Companies in Birmingham</h3>
         <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>May 12, 2026</div>
         <p class="pub-desc">Birmingham's growth as a digital commerce hub and how its B2B and direct-to-consumer brands are scaling on multichannel platforms.</p>
         <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
-      <a class="pub reveal-scale" style="transition-delay:.2s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-edinburgh" target="_blank" rel="noopener">
+      <a class="pub reveal-scale" style="transition-delay:0.05s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-edinburgh" target="_blank" rel="noopener">
         <h3>Top 5 eCommerce Development Companies in Edinburgh</h3>
         <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>May 12, 2026</div>
         <p class="pub-desc">Edinburgh as Scotland's eCommerce centre, covering fintech integration, seasonal demand patterns, and post-Brexit compliance needs.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:0.10s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-sydney-nsw" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Sydney, NSW</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Feb 17, 2026</div>
+        <p class="pub-desc">Australia's leading eCommerce market and what DTC brands and cross-border B2B sellers there need for speed, security and scale.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:0.15s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-kuala-lumpur-malaysia" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Kuala Lumpur, Malaysia</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Feb 16, 2026</div>
+        <p class="pub-desc">Kuala Lumpur as Southeast Asia's eCommerce hub, and the cost-effective, high-velocity platforms its SMEs and marketplaces need.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:0.05s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-vancouver" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Vancouver</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Feb 16, 2026</div>
+        <p class="pub-desc">Vancouver's west-coast eCommerce scene and the platforms needed for cross-border trade, mobile traffic peaks and regulation.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:0.10s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-toronto" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Toronto</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Feb 5, 2026</div>
+        <p class="pub-desc">Toronto agencies compared on Clutch ratings, tech stacks, B2B and multi-store capability, and ERP integration for Canadian retailers.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:0.15s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-chicago" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Chicago</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Jan 30, 2026</div>
+        <p class="pub-desc">Chicago as a B2B, manufacturing and digital hub, and what enterprise-grade eCommerce architecture its businesses should look for.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:0.05s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-manchester" target="_blank" rel="noopener">
+        <h3>Top 5 eCommerce Development Companies in Manchester</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Jan 28, 2026</div>
+        <p class="pub-desc">Manchester's leading eCommerce agencies, selected for technical expertise, track record and performance-driven builds.</p>
+        <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="pub reveal-scale" style="transition-delay:0.10s" href="https://www.nop-station.com/top-ecommerce-development-companies-in-uk" target="_blank" rel="noopener">
+        <h3>Top 20 eCommerce Development Companies in the UK</h3>
+        <div class="pub-meta"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Nov 28, 2025</div>
+        <p class="pub-desc">Twenty UK eCommerce development companies for 2026, compared on Clutch ratings, tech stacks and client reviews.</p>
         <span class="pub-link">Read article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
       </a>
     </div>
