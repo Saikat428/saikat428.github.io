@@ -273,6 +273,24 @@ section:not(.hero):not(.process):not(.contact) h2:hover::after{width:100%}
 .edu-card .sub{color:var(--muted);font-size:14px}
 @media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
 
+/* --- Plugin products --- */
+.plug-lead{margin:0 0 22px;color:var(--muted);font-size:15px}
+.plug-f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.plug-f button{font:500 14px Inter,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.plug-f button span{color:var(--muted);margin-left:4px}
+.plug-f button:hover,.plug-f button:focus-visible{border-color:var(--accent)}
+.plug-f button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.plugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plug{display:flex;gap:14px;align-items:center;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--text);transition:border-color .2s ease,transform .2s ease}
+.plug:hover,.plug:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.plug[hidden]{display:none}
+.plug img{width:92px;height:92px;border-radius:8px;object-fit:cover;flex:none;background:#eef1f7}
+.plug strong{display:block;color:var(--ink);font-size:15.5px;line-height:1.3;margin-bottom:4px}
+.plug-b>span{display:block;font-size:13.5px;line-height:1.45}
+@media(max-width:1000px){.plugs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.plugs{grid-template-columns:minmax(0,1fr)}.plug img{width:76px;height:76px}}
+@media (prefers-reduced-motion:reduce){.plug{transition:none}}
+
 /* --- Premium polish: nav link underline animation --- */
 nav .links a{position:relative}
 nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);border-radius:1px;transition:width .3s cubic-bezier(.16,1,.3,1)}
@@ -291,6 +309,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
       <a href="#experience">Experience</a>
       <a href="#process">Process</a>
       <a href="#skills">Skills</a>
+      <a href="#plugins">Plugins</a>
       <a href="#projects">Projects</a>
       <a href="#publications">Blog</a>
       <a href="#case-studies">Case Studies</a>
@@ -402,7 +421,40 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
   </div>
 </section>
 
-<section class="alt" id="publications">
+<!-- plugins:start -->
+<section class="alt" id="plugins">
+  <div class="wrap">
+    <h2 class="reveal">Plugin products</h2>
+    <p class="plug-lead">21 nopCommerce plugins I took from first requirement to published product at nopStation. I did the requirements, backlog, testing, product pages (HTML and CSS) and documentation. Our engineers wrote the plugin code. Open one to read its product brief, PBIs with acceptance criteria and UAT cases.</p>
+    <div class="plug-f" role="group" aria-label="Filter plugins"><button type="button" aria-pressed="true" data-c="">All <span>21</span></button><button type="button" aria-pressed="false" data-c="Data and marketing">Data and marketing <span>4</span></button><button type="button" aria-pressed="false" data-c="Payments">Payments <span>4</span></button><button type="button" aria-pressed="false" data-c="AI and search">AI and search <span>3</span></button><button type="button" aria-pressed="false" data-c="Storefront">Storefront <span>3</span></button><button type="button" aria-pressed="false" data-c="Shipping and orders">Shipping and orders <span>3</span></button><button type="button" aria-pressed="false" data-c="Selling">Selling <span>2</span></button><button type="button" aria-pressed="false" data-c="Accounts and access">Accounts and access <span>1</span></button><button type="button" aria-pressed="false" data-c="Performance">Performance <span>1</span></button></div>
+    <div class="plugs">
+      <a class="plug" data-c="Selling" href="plugins/booking-suite.html"><img src="https://www.nop-station.com/images/thumbs/0004148_booking-suite-plugin-for-nopcommerce_120.webp" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Booking Suite</strong><span>Rooms, appointments, event tickets and rentals, sold through the normal nopCommerce cart.</span></span></a>
+      <a class="plug" data-c="AI and search" href="plugins/shopping-assistant.html"><img src="https://www.nop-station.com/images/thumbs/0004157_shopping-assistant-plugin-for-nopcommerce_120.webp" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Shopping Assistant</strong><span>Chat search that understands &quot;Lenovo laptops under $800&quot; and adds the result to the cart.</span></span></a>
+      <a class="plug" data-c="Accounts and access" href="plugins/single-sign-on.html"><img src="https://www.nop-station.com/images/thumbs/0004576_single-sign-on-sso-plugin-for-nopcommerce_120.gif" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Single Sign-On</strong><span>Staff and B2B buyers sign in with their Microsoft, Google or Okta work account.</span></span></a>
+      <a class="plug" data-c="Data and marketing" href="plugins/power-bi.html"><img src="https://www.nop-station.com/images/thumbs/0004211_power-bi-integration-plugin-for-nopcommerce_120.webp" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Power BI Integration</strong><span>Deploy, view and refresh Power BI reports from the nopCommerce admin.</span></span></a>
+      <a class="plug" data-c="Storefront" href="plugins/accessibility.html"><img src="https://www.nop-station.com/images/thumbs/0004299_accessibility-plugin-for-nopcommerce_120.webp" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Accessibility</strong><span>One panel where shoppers change text, colour, reading and input settings.</span></span></a>
+      <a class="plug" data-c="AI and search" href="plugins/smartllms.html"><img src="https://www.nop-station.com/images/thumbs/0004162_smartllms-plugin-for-nopcommerce_120.webp" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>SmartLLMs</strong><span>Gives AI assistants a clean /llms.txt index and Markdown pages of the catalog.</span></span></a>
+      <a class="plug" data-c="Payments" href="plugins/mollie-payment.html"><img src="https://www.nop-station.com/images/thumbs/0004165_mollie-payment-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Mollie Payment</strong><span>Mollie hosted checkout that marks an order as paid only after Mollie confirms it.</span></span></a>
+      <a class="plug" data-c="Payments" href="plugins/buckaroo-payment.html"><img src="https://www.nop-station.com/images/thumbs/0004136_buckaroo-payment-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Buckaroo Payment</strong><span>iDEAL, cards, Klarna and more, by redirect or with card fields inside the store.</span></span></a>
+      <a class="plug" data-c="Payments" href="plugins/sezzle-checkout.html"><img src="https://www.nop-station.com/images/thumbs/0004106_sezzle-hosted-checkout-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Sezzle Hosted Checkout</strong><span>Four interest-free payments over six weeks for shoppers in the US and Canada.</span></span></a>
+      <a class="plug" data-c="Payments" href="plugins/advance-payment-rules.html"><img src="https://www.nop-station.com/images/thumbs/0004104_advance-payment-rules-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Advance Payment Rules</strong><span>Shows, hides or reprices payment methods by customer role, cart and country.</span></span></a>
+      <a class="plug" data-c="Shipping and orders" href="plugins/advanced-shipping-rules.html"><img src="https://www.nop-station.com/images/thumbs/0003927_advanced-shipping-rule-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Advanced Shipping Rules</strong><span>If-then rules that decide which shipping methods a customer sees and what they cost.</span></span></a>
+      <a class="plug" data-c="Performance" href="plugins/azure-cdn-optimizer.html"><img src="https://www.nop-station.com/images/thumbs/0004031_azure-cdn-image-asset-optimizer-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Azure CDN Image &amp; Asset Optimizer</strong><span>Converts images to AVIF or WebP and serves store files from Azure.</span></span></a>
+      <a class="plug" data-c="Data and marketing" href="plugins/klaviyo-integration.html"><img src="https://www.nop-station.com/images/thumbs/0004022_klaviyo-integration-suite-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Klaviyo Integration Suite</strong><span>Sends customers, consent, catalog and order events from nopCommerce to Klaviyo.</span></span></a>
+      <a class="plug" data-c="AI and search" href="plugins/parts-finder.html"><img src="https://www.nop-station.com/images/thumbs/0004203_parts-finder-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Parts Finder</strong><span>Shoppers click a number on an exploded diagram and get the exact spare part.</span></span></a>
+      <a class="plug" data-c="Data and marketing" href="plugins/abandoned-cart-reminder-plus.html"><img src="https://www.nop-station.com/images/thumbs/0003919_abandoned-cart-reminder-plus-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Abandoned Cart Reminder Plus</strong><span>A series of reminder emails with a link that restores the cart in one click.</span></span></a>
+      <a class="plug" data-c="Data and marketing" href="plugins/google-customer-reviews.html"><img src="https://www.nop-station.com/images/thumbs/0003908_google-customer-review-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Google Customer Reviews</strong><span>Shows Google&#x27;s survey opt-in after an order and the seller rating badge on the store.</span></span></a>
+      <a class="plug" data-c="Selling" href="plugins/bundle-discounts.html"><img src="https://www.nop-station.com/images/thumbs/0003918_bundle-discounts-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Bundle Discounts</strong><span>Buy the full set and the discount appears in the cart by itself.</span></span></a>
+      <a class="plug" data-c="Shipping and orders" href="plugins/enhanced-back-order.html"><img src="https://www.nop-station.com/images/thumbs/0003776_enhanced-back-order-plugin-for-nopcommerce_120.webp" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Enhanced Back Order</strong><span>Keeps selling out-of-stock products, with a limit and a date the customer can see.</span></span></a>
+      <a class="plug" data-c="Shipping and orders" href="plugins/bulk-order.html"><img src="https://www.nop-station.com/images/thumbs/0003765_bulk-order-plugin-for-nopcommerce_120.webp" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Bulk Order</strong><span>B2B buyers order by SKU, Excel file or paste, without opening product pages.</span></span></a>
+      <a class="plug" data-c="Storefront" href="plugins/smart-tabs.html"><img src="https://www.nop-station.com/images/thumbs/0003917_smart-tabs-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Smart Tabs</strong><span>Reusable tab groups for product, category, vendor and topic pages.</span></span></a>
+      <a class="plug" data-c="Storefront" href="plugins/testimonial.html"><img src="https://www.nop-station.com/images/thumbs/0003881_testimonial-plugin-for-nopcommerce_120.png" width="120" height="120" alt="" loading="lazy"><span class="plug-b"><strong>Testimonial</strong><span>Customers write about the store, an admin approves, and the homepage shows it.</span></span></a>
+    </div>
+  </div>
+</section>
+<!-- plugins:end -->
+
+<section id="publications">
   <div class="wrap">
     <h2 class="reveal">Publications</h2>
     <p style="margin-bottom:28px;color:var(--muted);font-size:15px">11 market research articles on eCommerce development across the UK, North America and Australia, published on the <a href="https://www.nop-station.com/blog" target="_blank" rel="noopener">nopStation Blog</a></p>
@@ -477,7 +529,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
   </div>
 </section>
 
-<section id="case-studies">
+<section class="alt" id="case-studies">
   <div class="wrap">
     <h2 class="reveal">Case Studies</h2>
     <p style="margin-bottom:28px;color:var(--muted);font-size:15px">Client project write-ups published on <a href="https://www.nop-station.com/" target="_blank" rel="noopener">nopStation</a> and the official <a href="https://www.nopcommerce.com/" target="_blank" rel="noopener">nopCommerce</a> site</p>
@@ -528,7 +580,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
   </div>
 </section>
 
-<section class="alt" id="projects">
+<section id="projects">
   <div class="wrap">
     <h2 class="reveal">Academic &amp; Research Projects</h2>
     <p class="proj-lead">Research, coursework and prototype projects from my Computer Science studies. Each GitHub project has a full README with method, results and setup.</p>
@@ -598,7 +650,7 @@ nav .links a:hover::after,nav .links a:focus-visible::after{width:100%}
   </div>
 </section>
 
-<section id="education">
+<section class="alt" id="education">
   <div class="wrap">
     <h2 class="reveal">Education</h2>
     <div class="edu">
@@ -654,6 +706,13 @@ const animate=()=>{if(animated)return;animated=true;stats.forEach(el=>{const raw
 const sObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){animate();sObs.disconnect()}})},{threshold:.3});
 const sb=document.querySelector('.stats');if(sb)sObs.observe(sb);
 }
+}
+</script>
+<script>
+/* Plugin filter */
+{
+const fb=[...document.querySelectorAll('.plug-f button')],pl=[...document.querySelectorAll('.plug')];
+fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));pl.forEach(p=>{p.hidden=!!b.dataset.c&&p.dataset.c!==b.dataset.c})}));
 }
 </script>
 </body>
