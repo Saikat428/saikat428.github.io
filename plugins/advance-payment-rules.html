@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advance Payment Rules Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Shows, hides or reprices payment methods by customer role, cart and country. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/advance-payment-rules.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Payments · nopCommerce plugin</p>
+    <h1>Advance Payment Rules</h1>
+    <p class="line">Shows, hides or reprices payment methods by customer role, cart and country.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/advance-payment-rules-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/advance-payment-rules-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004315_advance-payment-rules-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Advance Payment Rules Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>nopCommerce offers one payment list to everybody. A store that sells to both wholesale and retail customers ends up showing &quot;pay by invoice&quot; to people who may not use it, and staff cancel those orders by hand.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Store owner with wholesale and retail customers</li><li>Support agent who has to explain why a method was missing</li><li>Admin who maintains the rules</li></ul></div><div><h3>Goals</h3><ul><li>A method appears only for customers who may use it</li><li>Payment fees can follow the same rules</li><li>Every order shows which rules ran</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Replacing the payment providers</li><li>Showing a method that is switched off in nopCommerce</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>A broken rule must not stop sales. If evaluation fails and &quot;Fail open on error&quot; is on, checkout shows the original payment methods.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="pay-1">
+        <header><span class="pid">PAY-1</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want a method limited to some roles, so that retail shoppers never see invoice terms.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a rule for the Wholesale role, <b>when</b> a wholesale customer checks out, <b>then</b> the method is listed.</li><li><b>Given</b> a guest, <b>when</b> they check out, <b>then</b> the method is not listed.</li></ul>
+      </article>
+      <article class="pbi" id="pay-2">
+        <header><span class="pid">PAY-2</span><span class="prio must">Must have</span></header>
+        <h3>As an admin, I want AND, OR and NOT groups, so that one rule can describe a real policy.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> &quot;Wholesale AND subtotal over 500&quot;, <b>when</b> only one is true, <b>then</b> the rule does not run.</li><li><b>Given</b> two rules match, <b>when</b> checkout loads, <b>then</b> they run in priority order.</li></ul>
+      </article>
+      <article class="pbi" id="pay-3">
+        <header><span class="pid">PAY-3</span><span class="prio should">Should have</span></header>
+        <h3>As a store owner, I want a rule to change the fee, so that I can cover the cost of one method.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a 2% fee rule, <b>when</b> the method is chosen, <b>then</b> the fee is added in the customer&#x27;s currency.</li><li><b>Given</b> negative fees are not allowed, <b>when</b> a formula gives -3.00, <b>then</b> the fee is 0.00.</li></ul>
+      </article>
+      <article class="pbi" id="pay-4">
+        <header><span class="pid">PAY-4</span><span class="prio should">Should have</span></header>
+        <h3>As a support agent, I want to see the rules behind an order, so that I can answer the customer.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> order audit is on, <b>when</b> I open an audit record, <b>then</b> I see the method, the fee and each rule that matched.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#pay-1">PAY-1</a></td><td data-l="What to do">Switch a method off in nopCommerce and add a &quot;show&quot; rule</td><td data-l="Expected result">The method stays hidden</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#pay-2">PAY-2</a></td><td data-l="What to do">Set two rules on one method with different priorities</td><td data-l="Expected result">They run in the listed order</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#pay-3">PAY-3</a></td><td data-l="What to do">Turn on cumulative fees with two fee rules</td><td data-l="Expected result">Both fees are added</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#pay-2">PAY-2</a></td><td data-l="What to do">Export rules to JSON and import on staging</td><td data-l="Expected result">The same rules appear</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Fail open decision agreed with the owner</li><li>Each rule tested with a guest and with the target role</li><li>Audit retention period set</li></ul></div><div><h3>What to measure</h3><ul><li>Orders cancelled for a wrong payment method</li><li>Support questions about payment options</li><li>Rules that never match</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/advance-payment-rules-doc-09-conditions.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/advance-payment-rules-doc-09-conditions.webp" alt="Rule conditions" loading="lazy"></a><figcaption>Rule conditions</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/advance-payment-rules-doc-11-order-audit.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/advance-payment-rules-doc-11-order-audit.webp" alt="Order audit" loading="lazy"></a><figcaption>Order audit</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="sezzle-checkout.html"><span>Previous</span>Sezzle Hosted Checkout</a><a href="advanced-shipping-rules.html"><span>Next</span>Advanced Shipping Rules</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

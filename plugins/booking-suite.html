@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking Suite Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Rooms, appointments, event tickets and rentals, sold through the normal nopCommerce cart. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/booking-suite.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Selling · nopCommerce plugin</p>
+    <h1>Booking Suite</h1>
+    <p class="line">Rooms, appointments, event tickets and rentals, sold through the normal nopCommerce cart.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/booking-suite-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/booking-suite-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004573_booking-suite-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Booking Suite Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>A shop that rents rooms or equipment, books appointments or sells tickets has a stock problem nopCommerce was not built for: the same item is free on Tuesday and taken on Wednesday. Without that logic, staff keep availability in spreadsheets and two customers can pay for the same slot.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Shopper who wants to see free dates before paying</li><li>Front desk staff who check people in and move bookings</li><li>Store admin who sets up resources, prices and policies</li></ul></div><div><h3>Goals</h3><ul><li>One plugin covers four booking types, each switched on separately</li><li>A slot can never be sold twice, even when two people check out together</li><li>Bookings use the existing cart, order, payment and email features</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>A separate booking checkout or payment flow</li><li>The native Reorder button for bookings, because old dates cannot be bought again. &quot;Book again&quot; replaces it</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>Availability and price are checked on the server when the customer adds to cart and again at checkout. A temporary hold in the database protects the slot in between.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="book-1">
+        <header><span class="pid">BOOK-1</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want my chosen slot held while I check out, so that nobody else can take it.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> one unit is left, <b>when</b> a shopper adds it to the cart, <b>then</b> a timed hold is stored and other shoppers see the slot as unavailable.</li><li><b>Given</b> the hold has expired, <b>when</b> the shopper reaches checkout, <b>then</b> availability is checked again before the order is placed.</li></ul>
+      </article>
+      <article class="pbi" id="book-2">
+        <header><span class="pid">BOOK-2</span><span class="prio must">Must have</span></header>
+        <h3>As a hotel admin, I want to block a room for maintenance, so that it cannot be booked.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a closure is set for certain dates, <b>when</b> a guest searches a stay that overlaps them, <b>then</b> that room is not offered.</li><li><b>Given</b> adult and child limits are set on a room type, <b>when</b> a guest exceeds them, <b>then</b> the booking is refused with the limit shown.</li></ul>
+      </article>
+      <article class="pbi" id="book-3">
+        <header><span class="pid">BOOK-3</span><span class="prio should">Should have</span></header>
+        <h3>As an event organiser, I want each ticket to carry a signed QR pass, so that it can be used only once at the door.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a valid pass, <b>when</b> staff scan it, <b>then</b> the attendee is checked in and the scan is recorded.</li><li><b>Given</b> the pass was already used, <b>when</b> it is scanned again, <b>then</b> check-in is refused.</li></ul>
+      </article>
+      <article class="pbi" id="book-4">
+        <header><span class="pid">BOOK-4</span><span class="prio should">Should have</span></header>
+        <h3>As a customer, I want to move my booking myself, so that I do not have to call the store.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the policy allows rescheduling, <b>when</b> I pick a new free slot, <b>then</b> the old slot is released and the new one is taken in a single step.</li><li><b>Given</b> the policy window has passed, <b>when</b> I open the booking, <b>then</b> rescheduling is not offered.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#book-1">BOOK-1</a></td><td data-l="What to do">Two browsers add the last seat at the same moment</td><td data-l="Expected result">One gets the hold, the other sees the slot as taken</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#book-2">BOOK-2</a></td><td data-l="What to do">Search a stay that starts before and ends after a closure</td><td data-l="Expected result">The closed room is missing from the results</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#book-3">BOOK-3</a></td><td data-l="What to do">Scan the same QR pass twice</td><td data-l="Expected result">The second scan is refused and logged</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#book-4">BOOK-4</a></td><td data-l="What to do">Turn off Rentals while old rental orders exist</td><td data-l="Expected result">Old bookings stay visible, new rentals cannot be made</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Only the needed booking modes are switched on</li><li>Reminder schedule task is running</li><li>Cancellation and reschedule policy agreed with the store</li></ul></div><div><h3>What to measure</h3><ul><li>Holds that become orders</li><li>Bookings rescheduled by customers without staff</li><li>Waitlist offers accepted</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/booking-suite-doc-12-calendar.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/booking-suite-doc-12-calendar.webp" alt="Booking calendar in the admin" loading="lazy"></a><figcaption>Booking calendar in the admin</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/booking-suite-doc-07-accommodation-booking.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/booking-suite-doc-07-accommodation-booking.webp" alt="Accommodation product page with stay dates" loading="lazy"></a><figcaption>Accommodation product page with stay dates</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="testimonial.html"><span>Previous</span>Testimonial</a><a href="shopping-assistant.html"><span>Next</span>Shopping Assistant</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

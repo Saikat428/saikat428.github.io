@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single Sign-On Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Staff and B2B buyers sign in with their Microsoft, Google or Okta work account. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/single-sign-on.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Accounts and access · nopCommerce plugin</p>
+    <h1>Single Sign-On</h1>
+    <p class="line">Staff and B2B buyers sign in with their Microsoft, Google or Okta work account.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/single-sign-on-sso-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/single-sign-on-sso-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004576_single-sign-on-sso-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Single Sign-On Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>B2B stores hand out one more password to every buyer and approve each new account by hand. When a buyer leaves their company, the store account keeps working until someone remembers to close it.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>B2B buyer or employee with a work account</li><li>Store admin who approves accounts and sets price tiers</li><li>Customer&#x27;s IT team, which owns the identity provider</li></ul></div><div><h3>Goals</h3><ul><li>Sign-in with SAML 2.0 or OpenID Connect, with presets for nine providers</li><li>Directory groups give the right customer role and price tier</li><li>Every sign-in, accepted or refused, can be traced in the store</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>WS-Federation</li><li>Removing old roles at sign-in. Roles are added automatically and removed by an admin</li><li>A third-party sign-in broker between the store and the provider</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>An email match alone does not prove that two accounts belong to the same person. The store owner chooses whether to link them automatically, send the request to an approval queue or refuse it.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="sso-1">
+        <header><span class="pid">SSO-1</span><span class="prio must">Must have</span></header>
+        <h3>As a buyer, I want to use my work account, so that I do not need a store password.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> an active provider for this store, <b>when</b> I sign in there and return, <b>then</b> I am logged in to my store account.</li><li><b>Given</b> a response with an invalid signature or unknown issuer, <b>when</b> it reaches the store, <b>then</b> sign-in is refused and logged.</li></ul>
+      </article>
+      <article class="pbi" id="sso-2">
+        <header><span class="pid">SSO-2</span><span class="prio must">Must have</span></header>
+        <h3>As a store admin, I want groups mapped to roles, so that buyers get the right price tier.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> group &quot;Wholesale&quot; is mapped to the wholesale role, <b>when</b> a member signs in, <b>then</b> the role is added before prices are shown.</li><li><b>Given</b> a user is in no mapped group, <b>when</b> they sign in, <b>then</b> no extra role is added.</li></ul>
+      </article>
+      <article class="pbi" id="sso-3">
+        <header><span class="pid">SSO-3</span><span class="prio must">Must have</span></header>
+        <h3>As a store admin, I want email matches held for approval, so that nobody takes over an existing account.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the policy is &quot;approval&quot;, <b>when</b> an SSO user has the same email as a customer, <b>then</b> the request waits in Pending Link Approvals.</li><li><b>Given</b> I reject the request, <b>when</b> the user tries again, <b>then</b> they are not linked.</li></ul>
+      </article>
+      <article class="pbi" id="sso-4">
+        <header><span class="pid">SSO-4</span><span class="prio must">Must have</span></header>
+        <h3>As a store admin, I want an emergency login, so that a provider outage does not lock me out.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the provider is down, <b>when</b> I use the emergency admin login, <b>then</b> I can reach the admin area.</li><li><b>Given</b> a certificate expires within 30 days, <b>when</b> I open the provider page, <b>then</b> I see a warning.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#sso-1">SSO-1</a></td><td data-l="What to do">Send a SAML response signed with the wrong certificate</td><td data-l="Expected result">Refused, with the reason in the audit log</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#sso-2">SSO-2</a></td><td data-l="What to do">Add a user to a second mapped group and sign in again</td><td data-l="Expected result">The second role is added</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#sso-3">SSO-3</a></td><td data-l="What to do">Sign in with an email that already belongs to a customer</td><td data-l="Expected result">No duplicate account; the request is in the queue</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#sso-4">SSO-4</a></td><td data-l="What to do">Turn off storefront password login, then block the provider</td><td data-l="Expected result">The emergency admin login still works</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Domain and group rules checked in the simulator</li><li>Role mapping tested with a real account</li><li>Emergency login tested and its owner named</li></ul></div><div><h3>What to measure</h3><ul><li>Share of B2B sign-ins that use SSO</li><li>Pending link requests older than a day</li><li>Refused sign-ins by reason</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/10-sso-policy-simulator.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/10-sso-policy-simulator.webp" alt="Policy simulator for domain and group rules" loading="lazy"></a><figcaption>Policy simulator for domain and group rules</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/08-sso-pending-approvals.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/08-sso-pending-approvals.webp" alt="Pending link approvals" loading="lazy"></a><figcaption>Pending link approvals</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="shopping-assistant.html"><span>Previous</span>Shopping Assistant</a><a href="power-bi.html"><span>Next</span>Power BI Integration</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

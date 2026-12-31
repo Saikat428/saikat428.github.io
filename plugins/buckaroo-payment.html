@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buckaroo Payment Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="iDEAL, cards, Klarna and more, by redirect or with card fields inside the store. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/buckaroo-payment.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Payments · nopCommerce plugin</p>
+    <h1>Buckaroo Payment</h1>
+    <p class="line">iDEAL, cards, Klarna and more, by redirect or with card fields inside the store.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/buckaroo-payment-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/buckaroo-payment-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004326_buckaroo-payment-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Buckaroo Payment Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Some merchants want shoppers to stay in the store while they pay. Others prefer to send them to the payment provider. Both need the same refunds and captures afterwards, and neither wants to store card numbers.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Shopper paying by iDEAL, card, Bancontact or Klarna</li><li>Store admin who captures, voids and refunds</li><li>Developer who sets up keys and webhooks</li></ul></div><div><h3>Goals</h3><ul><li>Two checkout modes, chosen by the merchant</li><li>Authorise now and capture later when needed</li><li>Late or repeated messages never create a second payment</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Storing card number or CVC on the store server</li><li>Methods that are not in the merchant&#x27;s Buckaroo contract</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>The two modes create the order at different moments. With Redirect the order exists before payment. With Hosted Fields the payment is verified first, so testing has to cover both paths separately.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="buck-1">
+        <header><span class="pid">BUCK-1</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want to enter my card inside the store, so that I am not sent to another site.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> Hosted Fields is on, <b>when</b> I enter my card, <b>then</b> the fields are served by Buckaroo and the payment is verified before the order is created.</li><li><b>Given</b> the payment is declined, <b>when</b> I return to the payment step, <b>then</b> no order has been created.</li></ul>
+      </article>
+      <article class="pbi" id="buck-2">
+        <header><span class="pid">BUCK-2</span><span class="prio should">Should have</span></header>
+        <h3>As a store owner, I want to capture after I check stock, so that I charge only for what I can ship.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> Authorize mode, <b>when</b> an order is placed, <b>then</b> it is Authorized and not Paid.</li><li><b>Given</b> an authorized order, <b>when</b> I capture it in the admin, <b>then</b> it becomes Paid.</li></ul>
+      </article>
+      <article class="pbi" id="buck-3">
+        <header><span class="pid">BUCK-3</span><span class="prio must">Must have</span></header>
+        <h3>As a developer, I want webhooks verified, so that nobody can fake a payment.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a message with a wrong HMAC signature, <b>when</b> it arrives, <b>then</b> it is rejected.</li><li><b>Given</b> a valid message arrives twice, <b>when</b> the second is handled, <b>then</b> it is ignored.</li></ul>
+      </article>
+      <article class="pbi" id="buck-4">
+        <header><span class="pid">BUCK-4</span><span class="prio should">Should have</span></header>
+        <h3>As a developer, I want a connection test, so that I find a wrong key before launch.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a wrong secret key, <b>when</b> I run the test, <b>then</b> I see that the connection failed.</li><li><b>Given</b> Test and Production keys are both saved, <b>when</b> I switch environment, <b>then</b> the matching pair is used.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#buck-1">BUCK-1</a></td><td data-l="What to do">Decline a card in Hosted Fields</td><td data-l="Expected result">No order is created and the shopper can try again</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#buck-2">BUCK-2</a></td><td data-l="What to do">Authorise, then void</td><td data-l="Expected result">The order is Voided and nothing is charged</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#buck-3">BUCK-3</a></td><td data-l="What to do">Post a webhook with a changed amount</td><td data-l="Expected result">Signature check fails</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#buck-1">BUCK-1</a></td><td data-l="What to do">Pay by Redirect and close the browser</td><td data-l="Expected result">The background task completes the order</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Push URL is reachable over HTTPS</li><li>Production keys entered and tested</li><li>Only contracted methods switched on</li></ul></div><div><h3>What to measure</h3><ul><li>Payment success rate by mode</li><li>Pending sessions closed by the background task</li><li>Refunds handled without the provider portal</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/buckaroo_documentation_04.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/buckaroo_documentation_04.webp" alt="Checkout mode, methods and fee" loading="lazy"></a><figcaption>Checkout mode, methods and fee</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/buckaroo_documentation_03.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/buckaroo_documentation_03.webp" alt="Production keys and webhook settings" loading="lazy"></a><figcaption>Production keys and webhook settings</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="mollie-payment.html"><span>Previous</span>Mollie Payment</a><a href="sezzle-checkout.html"><span>Next</span>Sezzle Hosted Checkout</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

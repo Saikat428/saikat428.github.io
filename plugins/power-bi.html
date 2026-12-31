@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Integration Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Deploy, view and refresh Power BI reports from the nopCommerce admin. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/power-bi.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Data and marketing · nopCommerce plugin</p>
+    <h1>Power BI Integration</h1>
+    <p class="line">Deploy, view and refresh Power BI reports from the nopCommerce admin.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/power-bi-with-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/power-bi-integration-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004556_power-bi-integration-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Power BI Integration Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Store owners who want Power BI have to publish a report, bind the database, set up a gateway and schedule refreshes in several Microsoft screens. One wrong step gives an empty report, and it is hard to tell which step failed.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Store owner who reads sales reports</li><li>Admin who deploys and refreshes them</li><li>Company IT team that controls Microsoft access</li></ul></div><div><h3>Goals</h3><ul><li>A starter report that matches the store database is deployed from the admin</li><li>Reports open inside nopCommerce</li><li>The admin can see why a refresh did not work</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Editing the semantic model or its relationships</li><li>Getting around the customer&#x27;s Microsoft Entra sign-in rules</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>The plugin sends commands to Power BI, but store data never passes through it. Power BI reads the database directly through a Fabric cloud connection or an on-premises gateway.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="pbi-1">
+        <header><span class="pid">PBI-1</span><span class="prio must">Must have</span></header>
+        <h3>As an admin, I want the right starter report chosen for me, so that I do not deploy one my database cannot use.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the store runs on PostgreSQL, <b>when</b> I deploy, <b>then</b> the PostgreSQL report is uploaded to the chosen workspace.</li><li><b>Given</b> the upload is still running, <b>when</b> I look at the report, <b>then</b> its status is shown until it is ready.</li></ul>
+      </article>
+      <article class="pbi" id="pbi-2">
+        <header><span class="pid">PBI-2</span><span class="prio must">Must have</span></header>
+        <h3>As an admin, I want to sign in to Microsoft with a device code, so that no client secret is kept in the store.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> my company requires MFA, <b>when</b> I authorise, <b>then</b> Microsoft asks for it as usual.</li><li><b>Given</b> I sign out of one authorisation, <b>when</b> I check the other, <b>then</b> it is still active.</li></ul>
+      </article>
+      <article class="pbi" id="pbi-3">
+        <header><span class="pid">PBI-3</span><span class="prio should">Should have</span></header>
+        <h3>As an admin, I want existing connections found, so that I do not create duplicates.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a connection with the same type, server and database exists, <b>when</b> I bind the report, <b>then</b> it is offered for reuse.</li><li><b>Given</b> none exists, <b>when</b> I bind, <b>then</b> I can create a cloud or gateway connection if my account allows it.</li></ul>
+      </article>
+      <article class="pbi" id="pbi-4">
+        <header><span class="pid">PBI-4</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want refreshes on a schedule, so that the report is current when I open it.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a weekly schedule with two time slots, <b>when</b> I save it, <b>then</b> both slots are stored on half-hour marks.</li><li><b>Given</b> a refresh is running, <b>when</b> someone starts another, <b>then</b> the second request is blocked.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#pbi-1">PBI-1</a></td><td data-l="What to do">Deploy on SQL Server, MySQL and PostgreSQL stores</td><td data-l="Expected result">Each store gets its own matching report</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#pbi-3">PBI-3</a></td><td data-l="What to do">Bind a report when a matching connection exists</td><td data-l="Expected result">The existing connection is offered first</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#pbi-4">PBI-4</a></td><td data-l="What to do">Start two manual refreshes in a row</td><td data-l="Expected result">Only one runs</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#pbi-1">PBI-1</a></td><td data-l="What to do">Upload a renamed file that is not a PBIX</td><td data-l="Expected result">The import is rejected</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>The Power BI licence covers the chosen workspace</li><li>Gateway is online if the database is private</li><li>One full refresh has finished</li></ul></div><div><h3>What to measure</h3><ul><li>Refreshes that succeed</li><li>Time from install to first loaded report</li><li>Reports opened per week</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/08-embedded-report-view.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/08-embedded-report-view.webp" alt="Report opened inside the nopCommerce admin" loading="lazy"></a><figcaption>Report opened inside the nopCommerce admin</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/11-refresh-schedule.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/11-refresh-schedule.webp" alt="Refresh schedule" loading="lazy"></a><figcaption>Refresh schedule</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="single-sign-on.html"><span>Previous</span>Single Sign-On</a><a href="accessibility.html"><span>Next</span>Accessibility</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

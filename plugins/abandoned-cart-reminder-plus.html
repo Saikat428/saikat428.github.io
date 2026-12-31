@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abandoned Cart Reminder Plus Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="A series of reminder emails with a link that restores the cart in one click. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/abandoned-cart-reminder-plus.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Data and marketing · nopCommerce plugin</p>
+    <h1>Abandoned Cart Reminder Plus</h1>
+    <p class="line">A series of reminder emails with a link that restores the cart in one click.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/abandoned-cart-reminder-plus-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/abandoned-cart-reminder-plus-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004493_abandoned-cart-reminder-plus-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Abandoned Cart Reminder Plus Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Shoppers fill a cart and leave. The store often has no email for guests, and staff cannot follow up by hand. A reminder that arrives after the purchase, or at 3 a.m., annoys people instead of bringing them back.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Shopper who got distracted</li><li>Marketing manager who plans the emails</li><li>Store owner who wants to see recovered sales</li></ul></div><div><h3>Goals</h3><ul><li>Detect an abandoned cart after a set time without activity</li><li>Reach guests as well as registered customers</li><li>Show how much revenue came back</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>SMS or push messages. Other channels can connect through the REST API</li><li>Emailing a guest who never gave an address</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>The reminder series ends as soon as the customer buys. No recovery is worth emailing somebody about a cart they already paid for.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="cart-1">
+        <header><span class="pid">CART-1</span><span class="prio must">Must have</span></header>
+        <h3>As a marketing manager, I want several reminders with delays, so that I can follow up more than once.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a three-step workflow, <b>when</b> a cart passes the inactivity time, <b>then</b> step one is scheduled with its delay.</li><li><b>Given</b> the customer places the order after step one, <b>when</b> step two is due, <b>then</b> it is not sent.</li></ul>
+      </article>
+      <article class="pbi" id="cart-2">
+        <header><span class="pid">CART-2</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want one click to bring back my cart, so that I do not search for the items again.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a valid recovery link, <b>when</b> I open it, <b>then</b> my cart is restored.</li><li><b>Given</b> a changed link, <b>when</b> it is opened, <b>then</b> no cart is shown.</li></ul>
+      </article>
+      <article class="pbi" id="cart-3">
+        <header><span class="pid">CART-3</span><span class="prio should">Should have</span></header>
+        <h3>As a marketing manager, I want a unique coupon in a step, so that a code cannot be shared widely.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a step with a 10% coupon, <b>when</b> the email is sent, <b>then</b> it holds a new code with an end date.</li><li><b>Given</b> the end date has passed, <b>when</b> the code is used, <b>then</b> it is refused.</li></ul>
+      </article>
+      <article class="pbi" id="cart-4">
+        <header><span class="pid">CART-4</span><span class="prio should">Should have</span></header>
+        <h3>As a store owner, I want quiet hours, so that nobody is emailed at night.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> quiet hours from 22:00 to 08:00, <b>when</b> a reminder is due at 23:00, <b>then</b> it is sent after quiet hours.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#cart-1">CART-1</a></td><td data-l="What to do">Buy between step one and step two</td><td data-l="Expected result">No more reminders</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#cart-2">CART-2</a></td><td data-l="What to do">Open the link on another device</td><td data-l="Expected result">The cart is restored</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#cart-3">CART-3</a></td><td data-l="What to do">Send the same step to two customers</td><td data-l="Expected result">They get different codes</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#cart-1">CART-1</a></td><td data-l="What to do">Enter a guest email in the popup and leave</td><td data-l="Expected result">The guest gets step one</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Schedule task is running</li><li>Test emails checked on a phone</li><li>Privacy text covers the guest email capture</li></ul></div><div><h3>What to measure</h3><ul><li>Carts recovered</li><li>Revenue recovered per step</li><li>Unsubscribes after a reminder</li></ul></div></div></section>
+    
+    <nav class="pn" aria-label="Other plugins"><a href="parts-finder.html"><span>Previous</span>Parts Finder</a><a href="google-customer-reviews.html"><span>Next</span>Google Customer Reviews</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

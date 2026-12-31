@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartLLMs Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Gives AI assistants a clean /llms.txt index and Markdown pages of the catalog. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/smartllms.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">AI and search · nopCommerce plugin</p>
+    <h1>SmartLLMs</h1>
+    <p class="line">Gives AI assistants a clean /llms.txt index and Markdown pages of the catalog.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/smartllms-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/smartllms-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004502_smartllms-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="SmartLLMs Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>AI assistants read store pages full of menus, scripts and styling, and can miss the facts about a product. Store owners have no say in which products those assistants see.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Store owner who wants to be found through AI assistants</li><li>SEO or content manager who picks what is exposed</li><li>AI crawler that reads the feed</li></ul></div><div><h3>Goals</h3><ul><li>A /llms.txt file at the store root that links to clean Markdown pages</li><li>The store decides which products are listed</li><li>No AI subscription needed</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Promising a ranking or mention in any AI product</li><li>Sending catalog data to an outside AI service</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>Everything in the feed is public. Exact stock numbers and any product the owner excludes must stay out of it.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="llms-1">
+        <header><span class="pid">LLMS-1</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want an /llms.txt file, so that AI assistants find my main pages.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the plugin is on, <b>when</b> /llms.txt is opened, <b>then</b> it lists products, categories, brands and policies in Markdown.</li><li><b>Given</b> a large catalog, <b>when</b> the list passes the page size, <b>then</b> it continues in /llms-2.txt and so on.</li></ul>
+      </article>
+      <article class="pbi" id="llms-2">
+        <header><span class="pid">LLMS-2</span><span class="prio must">Must have</span></header>
+        <h3>As a content manager, I want to choose how products are picked, so that the feed shows my best items.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the strategy is Best Sellers, <b>when</b> the feed is built, <b>then</b> products are chosen from sales.</li><li><b>Given</b> a product is set to Excluded, <b>when</b> the feed is built, <b>then</b> it is missing whatever the strategy says.</li></ul>
+      </article>
+      <article class="pbi" id="llms-3">
+        <header><span class="pid">LLMS-3</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want to hide exact stock, so that competitors cannot read it.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> exact stock is off, <b>when</b> a product page in Markdown is opened, <b>then</b> no quantity is shown.</li></ul>
+      </article>
+      <article class="pbi" id="llms-4">
+        <header><span class="pid">LLMS-4</span><span class="prio should">Should have</span></header>
+        <h3>As an admin, I want broken links reported, so that the feed stays reliable.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a listed link returns an error, <b>when</b> the scanner runs, <b>then</b> the link appears in the report.</li><li><b>Given</b> I edit a policy page, <b>when</b> I purge the cache, <b>then</b> the next request shows the new text.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#llms-1">LLMS-1</a></td><td data-l="What to do">Open /en/llms.txt and /de/llms.txt on a two-language store</td><td data-l="Expected result">Each shows its own language</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#llms-2">LLMS-2</a></td><td data-l="What to do">Exclude a best seller and rebuild</td><td data-l="Expected result">It is gone from the index</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#llms-3">LLMS-3</a></td><td data-l="What to do">Turn off exact stock and open a product feed</td><td data-l="Expected result">No number is shown</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#llms-4">LLMS-4</a></td><td data-l="What to do">Add a resource with a dead link and scan</td><td data-l="Expected result">The link is reported</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Excluded products reviewed by the store owner</li><li>Return, shipping and payment pages are linked</li><li>Feed opened once per language</li></ul></div><div><h3>What to measure</h3><ul><li>Requests to /llms.txt by known AI crawlers</li><li>Broken links found per scan</li><li>Visits referred by AI assistants</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/smart-llms-doc-14.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/smart-llms-doc-14.webp" alt="The /llms.txt output" loading="lazy"></a><figcaption>The /llms.txt output</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/smart-llms-doc-18.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/smart-llms-doc-18.webp" alt="Dashboard with indexed items" loading="lazy"></a><figcaption>Dashboard with indexed items</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="accessibility.html"><span>Previous</span>Accessibility</a><a href="mollie-payment.html"><span>Next</span>Mollie Payment</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

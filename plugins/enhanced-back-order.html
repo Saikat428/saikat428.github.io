@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhanced Back Order Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Keeps selling out-of-stock products, with a limit and a date the customer can see. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/enhanced-back-order.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Shipping and orders · nopCommerce plugin</p>
+    <h1>Enhanced Back Order</h1>
+    <p class="line">Keeps selling out-of-stock products, with a limit and a date the customer can see.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/back-order-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/enhanced-back-order-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004608_enhanced-back-order-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Enhanced Back Order Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>When stock runs out a store can stop selling or accept orders with no end. In the first case it loses the sale. In the second, customers wait without a date and the buying team does not know how much to order.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Customer willing to wait</li><li>Buyer who plans the next purchase order</li><li>Store admin who updates dates and status</li></ul></div><div><h3>Goals</h3><ul><li>Back orders allowed per product or for the whole store</li><li>A limit on how many can be sold ahead</li><li>Customers hear when the status changes</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Creating purchase orders with suppliers</li><li>Promising a date. The store enters the estimate</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>The customer has to know before paying. If a product is on back order, the message and the expected date are on the product page and not only in an email afterwards.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="back-1">
+        <header><span class="pid">BACK-1</span><span class="prio must">Must have</span></header>
+        <h3>As a customer, I want to see the expected date, so that I can decide whether to wait.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> &quot;Show ETA to customer&quot; is on and a date is set, <b>when</b> I open the product, <b>then</b> I see the date.</li><li><b>Given</b> no date is set, <b>when</b> I open the product, <b>then</b> I see the back order message without a date.</li></ul>
+      </article>
+      <article class="pbi" id="back-2">
+        <header><span class="pid">BACK-2</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want a maximum back order quantity, so that I do not sell more than I can get.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a limit of 20 with 18 sold, <b>when</b> a customer orders 3, <b>then</b> the order is refused with the available number.</li><li><b>Given</b> a limit is reached, <b>when</b> the product opens, <b>then</b> it can no longer be ordered.</li></ul>
+      </article>
+      <article class="pbi" id="back-3">
+        <header><span class="pid">BACK-3</span><span class="prio must">Must have</span></header>
+        <h3>As a customer, I want an email when my item is ready or cancelled, so that I do not have to ask.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a back order is marked fulfilled, <b>when</b> it is saved, <b>then</b> I receive the email.</li><li><b>Given</b> it is cancelled, <b>when</b> it is saved, <b>then</b> I receive the cancellation email.</li></ul>
+      </article>
+      <article class="pbi" id="back-4">
+        <header><span class="pid">BACK-4</span><span class="prio should">Should have</span></header>
+        <h3>As a buyer, I want a list of back ordered products, so that I know what to purchase first.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> several products are on back order, <b>when</b> I open the list, <b>then</b> I see the quantity waiting for each.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#back-2">BACK-2</a></td><td data-l="What to do">Order exactly the quantity left under the limit</td><td data-l="Expected result">Accepted, and the next order is refused</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#back-1">BACK-1</a></td><td data-l="What to do">Change the date after an order exists</td><td data-l="Expected result">The new date is shown</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#back-3">BACK-3</a></td><td data-l="What to do">Ship only part of the order</td><td data-l="Expected result">The admin alert is sent</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#back-2">BACK-2</a></td><td data-l="What to do">Use a product with size combinations</td><td data-l="Expected result">The limit follows the chosen size</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Message templates reviewed</li><li>Reminder days before the date set</li><li>Limits set for products with long supply times</li></ul></div><div><h3>What to measure</h3><ul><li>Revenue from back orders</li><li>Back orders cancelled by customers</li><li>Difference between promised and real date</li></ul></div></div></section>
+    
+    <nav class="pn" aria-label="Other plugins"><a href="bundle-discounts.html"><span>Previous</span>Bundle Discounts</a><a href="bulk-order.html"><span>Next</span>Bulk Order</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

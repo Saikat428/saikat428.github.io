@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mollie Payment Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Mollie hosted checkout that marks an order as paid only after Mollie confirms it. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/mollie-payment.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Payments · nopCommerce plugin</p>
+    <h1>Mollie Payment</h1>
+    <p class="line">Mollie hosted checkout that marks an order as paid only after Mollie confirms it.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/mollie-payment-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/mollie-payment-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004399_mollie-payment-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Mollie Payment Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>A shopper can pay and close the browser before returning to the store. A webhook can arrive twice or not at all. If the store trusts either one, it ships unpaid orders or leaves paid ones pending.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Shopper paying with iDEAL, card, PayPal or bank transfer</li><li>Store admin who refunds and checks payments</li><li>Finance staff who compare orders with payouts</li></ul></div><div><h3>Goals</h3><ul><li>The order status always matches Mollie</li><li>Shoppers see only the methods they can use</li><li>Refunds are handled from the nopCommerce order</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Collecting card details in the store</li><li>Payment methods that are not enabled in the merchant&#x27;s Mollie account</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>A browser return or a webhook is only a hint. The plugin asks Mollie for the payment and checks the order, amount, currency, mode and method before it changes the status.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="mol-1">
+        <header><span class="pid">MOL-1</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want payments verified with Mollie, so that I never ship an unpaid order.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> Mollie reports &quot;paid&quot; and the amount and currency match, <b>when</b> the shopper returns, <b>then</b> the order is marked Paid.</li><li><b>Given</b> the amount does not match, <b>when</b> the payment is checked, <b>then</b> the order is not marked Paid.</li></ul>
+      </article>
+      <article class="pbi" id="mol-2">
+        <header><span class="pid">MOL-2</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want missed updates recovered, so that a paid order does not stay pending.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the webhook never arrived, <b>when</b> the five-minute reconciliation runs, <b>then</b> the status is read from Mollie and corrected.</li><li><b>Given</b> the same webhook arrives twice, <b>when</b> the second is handled, <b>then</b> nothing changes.</li></ul>
+      </article>
+      <article class="pbi" id="mol-3">
+        <header><span class="pid">MOL-3</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want to see only methods that work for me, so that checkout does not fail.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a method is limited to a customer role, <b>when</b> I am not in that role, <b>then</b> it is not listed.</li><li><b>Given</b> Mollie says a method is not eligible for this amount or country, <b>when</b> I check out, <b>then</b> it is hidden.</li></ul>
+      </article>
+      <article class="pbi" id="mol-4">
+        <header><span class="pid">MOL-4</span><span class="prio must">Must have</span></header>
+        <h3>As a store admin, I want partial refunds, so that I can refund one item from an order.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> part of an order was refunded, <b>when</b> I refund again, <b>then</b> I cannot exceed what is left.</li><li><b>Given</b> Mollie has not confirmed the refund, <b>when</b> I open the order, <b>then</b> it is shown as pending.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#mol-1">MOL-1</a></td><td data-l="What to do">Pay, then close the tab before returning</td><td data-l="Expected result">The order becomes Paid without the return</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#mol-2">MOL-2</a></td><td data-l="What to do">Replay the same webhook</td><td data-l="Expected result">No second payment note or status change</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#mol-4">MOL-4</a></td><td data-l="What to do">Refund more than the remaining amount</td><td data-l="Expected result">Refused</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#mol-3">MOL-3</a></td><td data-l="What to do">Check out in a currency the method does not support</td><td data-l="Expected result">The method is not shown</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Live key entered for the right store</li><li>Reconciliation task is enabled</li><li>One real payment made and refunded</li></ul></div><div><h3>What to measure</h3><ul><li>Orders fixed by reconciliation</li><li>Failed or expired payments by method</li><li>Time from payment to Paid status</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/mollie-doc-8.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/mollie-doc-8.webp" alt="Method selection at checkout" loading="lazy"></a><figcaption>Method selection at checkout</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/mollie-doc-6.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/mollie-doc-6.webp" alt="Store-level configuration" loading="lazy"></a><figcaption>Store-level configuration</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="smartllms.html"><span>Previous</span>SmartLLMs</a><a href="buckaroo-payment.html"><span>Next</span>Buckaroo Payment</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

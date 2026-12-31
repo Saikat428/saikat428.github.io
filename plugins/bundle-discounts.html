@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bundle Discounts Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Buy the full set and the discount appears in the cart by itself. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/bundle-discounts.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Selling · nopCommerce plugin</p>
+    <h1>Bundle Discounts</h1>
+    <p class="line">Buy the full set and the discount appears in the cart by itself.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/bundled-discount-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/bundle-discounts-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004535_bundle-discounts-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Bundle Discounts Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Stores want to sell a camera with its bag and card at a better price. Without bundles they create a fake &quot;set&quot; product with its own stock, or give a coupon that people forget to use.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Shopper who needs matching items</li><li>Marketing manager who plans offers</li><li>Store admin who checks usage</li></ul></div><div><h3>Goals</h3><ul><li>A bundle is made from real products with real stock</li><li>The discount works however the items were added</li><li>Offers start and stop on schedule</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>A separate stock record for the bundle</li><li>Its own discount engine. It uses the one in nopCommerce</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>The cart decides, not the button. If every required item is there in the right quantity, the discount applies. If one is removed, it goes away.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="bndl-1">
+        <header><span class="pid">BNDL-1</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want to add the whole set with one click, so that I save time.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a bundle of three products, <b>when</b> I press its add to cart button, <b>then</b> all three are added with the set quantities.</li><li><b>Given</b> one product needs a size, <b>when</b> I add the bundle, <b>then</b> I am asked to choose it.</li></ul>
+      </article>
+      <article class="pbi" id="bndl-2">
+        <header><span class="pid">BNDL-2</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want the discount if I add the items one by one, so that I am treated the same.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> all required items are in the cart, <b>when</b> the cart loads, <b>then</b> the discount is applied.</li><li><b>Given</b> I remove one item, <b>when</b> the cart updates, <b>then</b> the discount is removed.</li></ul>
+      </article>
+      <article class="pbi" id="bndl-3">
+        <header><span class="pid">BNDL-3</span><span class="prio must">Must have</span></header>
+        <h3>As a marketing manager, I want a percentage or fixed amount, so that I can plan different offers.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> 10% on the whole bundle, <b>when</b> it is complete, <b>then</b> 10% is taken off the bundle items only.</li></ul>
+      </article>
+      <article class="pbi" id="bndl-4">
+        <header><span class="pid">BNDL-4</span><span class="prio should">Should have</span></header>
+        <h3>As a marketing manager, I want start and end dates, so that a campaign runs by itself.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the end date has passed, <b>when</b> a shopper opens the page, <b>then</b> the bundle is not shown and gives no discount.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#bndl-2">BNDL-2</a></td><td data-l="What to do">Add items one by one in a different order</td><td data-l="Expected result">The discount appears at the last item</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#bndl-2">BNDL-2</a></td><td data-l="What to do">Lower one quantity below the required number</td><td data-l="Expected result">The discount goes away</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#bndl-1">BNDL-1</a></td><td data-l="What to do">Set one item out of stock</td><td data-l="Expected result">The bundle cannot be fully added</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#bndl-4">BNDL-4</a></td><td data-l="What to do">Open the store the minute after the end date</td><td data-l="Expected result">No bundle and no discount</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Offer checked against other active discounts</li><li>Bundle card checked on a phone</li><li>Roles and stores set</li></ul></div><div><h3>What to measure</h3><ul><li>Orders with a full bundle</li><li>Items per order</li><li>Margin after discount</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Topics/bundle%20discounts-doc-7.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Topics/bundle%20discounts-doc-7.webp" alt="List of bundle offers" loading="lazy"></a><figcaption>List of bundle offers</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Topics/bundle%20discounts-doc-6.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Topics/bundle%20discounts-doc-6.webp" alt="Plugin settings" loading="lazy"></a><figcaption>Plugin settings</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="google-customer-reviews.html"><span>Previous</span>Google Customer Reviews</a><a href="enhanced-back-order.html"><span>Next</span>Enhanced Back Order</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

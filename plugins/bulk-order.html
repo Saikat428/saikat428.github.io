@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk Order Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="B2B buyers order by SKU, Excel file or paste, without opening product pages. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/bulk-order.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Shipping and orders · nopCommerce plugin</p>
+    <h1>Bulk Order</h1>
+    <p class="line">B2B buyers order by SKU, Excel file or paste, without opening product pages.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/bulk-order-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/bulk-order-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004459_bulk-order-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Bulk Order Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>A wholesale buyer already has a list of SKUs and quantities in a spreadsheet. Opening a product page for every line is slow, and typing codes by hand leads to mistakes.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Wholesale buyer with a repeat list</li><li>Store admin who sets the limits</li><li>Sales rep who enters orders for customers</li></ul></div><div><h3>Goals</h3><ul><li>Three ways to enter lines: type, upload or paste</li><li>Mistakes shown before anything goes to the cart</li><li>Normal nopCommerce checks still apply</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>A separate checkout for bulk orders</li><li>Creating products from the uploaded file</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>One wrong line must not cost the buyer the rest of the list. Lines are checked one by one, and the buyer can fix the bad ones in the form.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="bulk-1">
+        <header><span class="pid">BULK-1</span><span class="prio must">Must have</span></header>
+        <h3>As a buyer, I want to upload my Excel list, so that I do not type each line.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a file with SKU and quantity, <b>when</b> I upload it, <b>then</b> each valid line appears in the form.</li><li><b>Given</b> &quot;Excel has a header row&quot; is on, <b>when</b> the file is read, <b>then</b> the first row is skipped.</li><li><b>Given</b> a file over the size limit, <b>when</b> I upload it, <b>then</b> I see the limit.</li></ul>
+      </article>
+      <article class="pbi" id="bulk-2">
+        <header><span class="pid">BULK-2</span><span class="prio must">Must have</span></header>
+        <h3>As a buyer, I want to paste rows, so that I can copy from my own system.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> rows of SKU and quantity, <b>when</b> I paste them, <b>then</b> they become lines in the form.</li></ul>
+      </article>
+      <article class="pbi" id="bulk-3">
+        <header><span class="pid">BULK-3</span><span class="prio must">Must have</span></header>
+        <h3>As a buyer, I want wrong lines marked, so that I can correct them.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> an unknown SKU, <b>when</b> lines are checked, <b>then</b> that line shows an error and the others stay.</li><li><b>Given</b> stock validation is on, <b>when</b> I ask for more than the stock, <b>then</b> the line cannot be added.</li></ul>
+      </article>
+      <article class="pbi" id="bulk-4">
+        <header><span class="pid">BULK-4</span><span class="prio should">Should have</span></header>
+        <h3>As a store admin, I want limits, so that one order cannot overload the store.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a maximum of 100 lines, <b>when</b> a buyer adds line 101, <b>then</b> it is refused.</li><li><b>Given</b> a product has its own maximum quantity, <b>when</b> a line is higher, <b>then</b> the product limit wins.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#bulk-1">BULK-1</a></td><td data-l="What to do">Upload a file with an empty row in the middle</td><td data-l="Expected result">The row is ignored and the rest is read</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#bulk-3">BULK-3</a></td><td data-l="What to do">Enter the same SKU twice</td><td data-l="Expected result">The buyer sees both lines before adding</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#bulk-4">BULK-4</a></td><td data-l="What to do">Use a quantity below the product minimum</td><td data-l="Expected result">The line shows the minimum</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#bulk-1">BULK-1</a></td><td data-l="What to do">Turn off Excel upload</td><td data-l="Expected result">The upload option is gone, paste still works</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Sample Excel file ready for buyers</li><li>Line and file limits set</li><li>Link placed in the header or footer</li></ul></div><div><h3>What to measure</h3><ul><li>Time to place a repeat order</li><li>Lines per order</li><li>Lines rejected per upload</li></ul></div></div></section>
+    
+    <nav class="pn" aria-label="Other plugins"><a href="enhanced-back-order.html"><span>Previous</span>Enhanced Back Order</a><a href="smart-tabs.html"><span>Next</span>Smart Tabs</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

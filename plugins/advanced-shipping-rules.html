@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Shipping Rules Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="If-then rules that decide which shipping methods a customer sees and what they cost. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/advanced-shipping-rules.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Shipping and orders · nopCommerce plugin</p>
+    <h1>Advanced Shipping Rules</h1>
+    <p class="line">If-then rules that decide which shipping methods a customer sees and what they cost.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/advanced-shipping-rule-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/advanced-shipping-rule-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004309_advanced-shipping-rule-for-nopcommerce_800.gif" width="800" height="800" alt="Advanced Shipping Rules Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Example rules</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Carriers return every method they have. A store may not want express for a 40 kg parcel, may need extra for islands, or may want free shipping from a certain value. Changing that normally needs a developer.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Store owner who sets the shipping policy</li><li>Shopper who picks a method</li><li>Support agent who explains a rate</li></ul></div><div><h3>Goals</h3><ul><li>Rules built from conditions and actions in the admin</li><li>Existing carriers keep calculating their own rates</li><li>Applied rules can be traced for each order</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Connecting a new carrier</li><li>Conditions based on payment method, because it is chosen after shipping</li><li>Changing the fee of a pickup point</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>When several rules match, only the first one changes the rate unless &quot;Cumulative rates&quot; is on. Without a clear default, two promotions could silently add up.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="ship-1">
+        <header><span class="pid">SHIP-1</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want free shipping above a cart value, so that I can reward larger orders.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a rule &quot;subtotal 100 or more, make Ground free&quot;, <b>when</b> the subtotal is 100.00, <b>then</b> Ground costs 0.00.</li><li><b>Given</b> the subtotal is 99.99, <b>when</b> shipping loads, <b>then</b> Ground keeps its normal rate.</li></ul>
+      </article>
+      <article class="pbi" id="ship-2">
+        <header><span class="pid">SHIP-2</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want to hide a method for heavy carts, so that nobody picks one I cannot deliver.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a rule at 30 kg, <b>when</b> the cart weighs 30 kg or more, <b>then</b> Express is not listed.</li></ul>
+      </article>
+      <article class="pbi" id="ship-3">
+        <header><span class="pid">SHIP-3</span><span class="prio should">Should have</span></header>
+        <h3>As a store owner, I want a rate from a formula, so that the price follows the weight.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> &quot;Weight * 1.5&quot; on Ground, <b>when</b> the cart weighs 12 kg, <b>then</b> Ground costs 18.00.</li><li><b>Given</b> a lowest and highest rate, <b>when</b> the formula goes outside them, <b>then</b> the limit is used.</li></ul>
+      </article>
+      <article class="pbi" id="ship-4">
+        <header><span class="pid">SHIP-4</span><span class="prio should">Should have</span></header>
+        <h3>As a support agent, I want to see applied rules, so that I can explain a shipping price.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> an order placed after the plugin was installed, <b>when</b> I open Order audit, <b>then</b> I see the method, the rate and the rules.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#ship-1">SHIP-1</a></td><td data-l="What to do">Test the cart at 99.99, 100.00 and 100.01</td><td data-l="Expected result">Free from 100.00 up</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#ship-3">SHIP-3</a></td><td data-l="What to do">Let two price rules match without cumulative rates</td><td data-l="Expected result">Only the first changes the rate</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#ship-2">SHIP-2</a></td><td data-l="What to do">Limit a new rule to a test role and place an order</td><td data-l="Expected result">Other customers see no change</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#ship-1">SHIP-1</a></td><td data-l="What to do">Schedule a rule by hour from a UTC+6 browser</td><td data-l="Expected result">It starts at the UTC hour</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Rule times converted to UTC</li><li>Each rule tried with a test order</li><li>Fallback to normal methods confirmed</li></ul></div><div><h3>What to measure</h3><ul><li>Carts that reach the free shipping value</li><li>Checkout exits at the shipping step</li><li>Rate corrections made by staff</li></ul></div></div></section>
+    <section id="screens"><h2>Example rules</h2><p class="sub">Taken from the product page.</p><div class="tw"><table><thead><tr><th>If</th><th>Then</th><th>At checkout</th></tr></thead><tbody><tr><td data-l="If">Cart subtotal is 100 or more</td><td data-l="Then">Make Ground free</td><td data-l="At checkout">Ground 8.00 to Free</td></tr><tr><td data-l="If">Cart weighs 30 kg or more</td><td data-l="Then">Hide Express</td><td data-l="At checkout">Express is not listed</td></tr><tr><td data-l="If">Postal code starts with 99</td><td data-l="Then">Add 5.00 to every method</td><td data-l="At checkout">Ground 8.00 to 13.00</td></tr><tr><td data-l="If">Customer role is Wholesale</td><td data-l="Then">Take 25% off Ground and rename it</td><td data-l="At checkout">Ground 8.00 to 6.00</td></tr></tbody></table></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="advance-payment-rules.html"><span>Previous</span>Advance Payment Rules</a><a href="azure-cdn-optimizer.html"><span>Next</span>Azure CDN Image &amp; Asset Optimizer</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

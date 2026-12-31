@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonial Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Customers write about the store, an admin approves, and the homepage shows it. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/testimonial.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Storefront · nopCommerce plugin</p>
+    <h1>Testimonial</h1>
+    <p class="line">Customers write about the store, an admin approves, and the homepage shows it.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/testimonial-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/testimonial-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004572_testimonial-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Testimonial Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Product reviews say whether a kettle works. They do not say whether the store delivers on time. Stores collect that praise by email and paste it into the homepage by hand.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Customer who wants to share an experience</li><li>Store admin who moderates</li><li>New visitor who does not know the store yet</li></ul></div><div><h3>Goals</h3><ul><li>Customers submit from their own account</li><li>Nothing is published without approval</li><li>Good product reviews can be reused</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Replacing product reviews</li><li>Testimonials from visitors without an account</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>Nothing a customer writes goes live by itself. Each submission waits for an admin with the right permission.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="test-1">
+        <header><span class="pid">TEST-1</span><span class="prio must">Must have</span></header>
+        <h3>As a customer, I want to submit from My Account, so that I can share my experience.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> I am signed in, <b>when</b> I send a text and a star rating, <b>then</b> it is saved as pending.</li><li><b>Given</b> I sent one less than the set interval ago, <b>when</b> I try again, <b>then</b> I am asked to wait.</li></ul>
+      </article>
+      <article class="pbi" id="test-2">
+        <header><span class="pid">TEST-2</span><span class="prio must">Must have</span></header>
+        <h3>As a store admin, I want to approve each one, so that I control the homepage.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a pending testimonial, <b>when</b> I approve it, <b>then</b> it appears on the testimonials page.</li><li><b>Given</b> a user without the &quot;Manage testimonial&quot; permission, <b>when</b> they open the admin, <b>then</b> they cannot approve.</li></ul>
+      </article>
+      <article class="pbi" id="test-3">
+        <header><span class="pid">TEST-3</span><span class="prio should">Should have</span></header>
+        <h3>As a store admin, I want to turn a review into a testimonial, so that I do not retype it.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a product review, <b>when</b> I choose convert, <b>then</b> a testimonial with its text is created.</li></ul>
+      </article>
+      <article class="pbi" id="test-4">
+        <header><span class="pid">TEST-4</span><span class="prio must">Must have</span></header>
+        <h3>As a visitor, I want to see testimonials on the homepage, so that I can trust the store.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the carousel is on with a limit of 6, <b>when</b> I open the homepage, <b>then</b> up to 6 approved testimonials are shown.</li><li><b>Given</b> the carousel is off, <b>when</b> I open the testimonials page, <b>then</b> it still works.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#test-1">TEST-1</a></td><td data-l="What to do">Submit twice within the interval</td><td data-l="Expected result">The second is refused</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#test-2">TEST-2</a></td><td data-l="What to do">Submit and open the homepage before approval</td><td data-l="Expected result">It is not visible</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#test-4">TEST-4</a></td><td data-l="What to do">Approve one without a picture</td><td data-l="Expected result">The default picture is used</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#test-4">TEST-4</a></td><td data-l="What to do">Open the store in a right-to-left language</td><td data-l="Expected result">The carousel runs correctly</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Moderator named and permission given</li><li>Notification email arrives</li><li>First testimonials approved before the carousel goes on</li></ul></div><div><h3>What to measure</h3><ul><li>Submissions per month</li><li>Time from submission to approval</li><li>Reviews turned into testimonials</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Topics/testimonial-doc-7.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Topics/testimonial-doc-7.webp" alt="Testimonial list in the admin" loading="lazy"></a><figcaption>Testimonial list in the admin</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Topics/testimonial-doc-8.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Topics/testimonial-doc-8.webp" alt="Editing a testimonial" loading="lazy"></a><figcaption>Editing a testimonial</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="smart-tabs.html"><span>Previous</span>Smart Tabs</a><a href="booking-suite.html"><span>Next</span>Booking Suite</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

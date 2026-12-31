@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Customer Reviews Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Shows Google&#x27;s survey opt-in after an order and the seller rating badge on the store. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/google-customer-reviews.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Data and marketing · nopCommerce plugin</p>
+    <h1>Google Customer Reviews</h1>
+    <p class="line">Shows Google&#x27;s survey opt-in after an order and the seller rating badge on the store.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/google-customer-review-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/google-customer-review-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004554_google-customer-review-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Google Customer Reviews Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Google collects seller reviews only if the store shows its survey with the right order data, including a delivery date. Stores that add the script by hand send a wrong date or ask buyers of a download when their parcel arrived.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Customer who just ordered</li><li>Store owner who wants a seller rating</li><li>Admin who has to check that it works</li></ul></div><div><h3>Goals</h3><ul><li>The opt-in appears only for orders that qualify</li><li>Each order carries a sensible delivery date</li><li>Setup mistakes are found before launch</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Collecting or editing the reviews. Google does that</li><li>Promising a badge. Google shows it when a store has enough reviews</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>A survey sent before the parcel arrives gives a bad review. The delivery estimate therefore comes from the chosen shipping method, with a default for methods that have none.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="gcr-1">
+        <header><span class="pid">GCR-1</span><span class="prio must">Must have</span></header>
+        <h3>As a store owner, I want the survey only on qualifying orders, so that customers are not asked at the wrong time.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> downloads are excluded, <b>when</b> an order has only a download, <b>then</b> no opt-in is shown.</li><li><b>Given</b> a guest order and guests are allowed, <b>when</b> the thank-you page opens, <b>then</b> the opt-in is shown.</li></ul>
+      </article>
+      <article class="pbi" id="gcr-2">
+        <header><span class="pid">GCR-2</span><span class="prio must">Must have</span></header>
+        <h3>As an admin, I want delivery days per shipping method, so that Google asks at the right time.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> Express is set to 2 days, <b>when</b> an Express order is placed, <b>then</b> the date sent is based on 2 days.</li><li><b>Given</b> a method has no value, <b>when</b> it is used, <b>then</b> the default days are sent.</li></ul>
+      </article>
+      <article class="pbi" id="gcr-3">
+        <header><span class="pid">GCR-3</span><span class="prio should">Should have</span></header>
+        <h3>As a store owner, I want to place the badge, so that it fits my design.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a position is chosen, <b>when</b> a page loads, <b>then</b> the badge is shown there.</li></ul>
+      </article>
+      <article class="pbi" id="gcr-4">
+        <header><span class="pid">GCR-4</span><span class="prio should">Should have</span></header>
+        <h3>As an admin, I want a diagnostics page, so that I find missing settings myself.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the Merchant ID is empty, <b>when</b> I open Diagnostics, <b>then</b> it is reported.</li><li><b>Given</b> an order showed the survey, <b>when</b> I search its email in Survey History, <b>then</b> I find it.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#gcr-1">GCR-1</a></td><td data-l="What to do">Order a download and a physical item together</td><td data-l="Expected result">Behaviour follows the product settings</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#gcr-2">GCR-2</a></td><td data-l="What to do">Remove the days of one method and order with it</td><td data-l="Expected result">Default days are sent</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#gcr-4">GCR-4</a></td><td data-l="What to do">Enter a wrong country code</td><td data-l="Expected result">Diagnostics reports it</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#gcr-1">GCR-1</a></td><td data-l="What to do">Shop in a second language</td><td data-l="Expected result">The survey uses that language</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Merchant ID entered for each store</li><li>Program enabled in Google Merchant Center</li><li>Test logging switched off</li></ul></div><div><h3>What to measure</h3><ul><li>Orders that showed the opt-in</li><li>Seller rating over time</li><li>Diagnostics warnings open</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Topics/google-customer-documentation-6.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Topics/google-customer-documentation-6.webp" alt="Survey and badge settings" loading="lazy"></a><figcaption>Survey and badge settings</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Topics/google-customer-documentation-8.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Topics/google-customer-documentation-8.webp" alt="Diagnostics page" loading="lazy"></a><figcaption>Diagnostics page</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="abandoned-cart-reminder-plus.html"><span>Previous</span>Abandoned Cart Reminder Plus</a><a href="bundle-discounts.html"><span>Next</span>Bundle Discounts</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

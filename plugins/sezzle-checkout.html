@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sezzle Hosted Checkout Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Four interest-free payments over six weeks for shoppers in the US and Canada. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/sezzle-checkout.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Payments · nopCommerce plugin</p>
+    <h1>Sezzle Hosted Checkout</h1>
+    <p class="line">Four interest-free payments over six weeks for shoppers in the US and Canada.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/sezzle-hosted-checkout-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/sezzle-hosted-checkout-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004400_sezzle-hosted-checkout-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Sezzle Hosted Checkout Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Shoppers who would buy in instalments often learn about the option only at the payment step, after many have already left. Merchants also need refunds and captures without a second portal.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Shopper in the US or Canada who wants to split the cost</li><li>Store admin who captures and refunds</li><li>Marketing manager who wants the offer shown early</li></ul></div><div><h3>Goals</h3><ul><li>Instalment message on product, list and cart pages</li><li>Capture at once or authorise first</li><li>Capture, refund and release from the order page</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Approving or rejecting the shopper&#x27;s credit. Sezzle does that</li><li>Countries other than the US and Canada</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>The instalment message has to match what the shopper will pay. When quantity or options change the price, the message changes with it.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="sez-1">
+        <header><span class="pid">SEZ-1</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want to see the instalment amount on the product page, so that I know it before checkout.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a product of 100.00, <b>when</b> the page loads, <b>then</b> the widget shows the four-payment message for 100.00.</li><li><b>Given</b> I change the quantity, <b>when</b> the price updates, <b>then</b> the message updates too.</li></ul>
+      </article>
+      <article class="pbi" id="sez-2">
+        <header><span class="pid">SEZ-2</span><span class="prio must">Must have</span></header>
+        <h3>As a store admin, I want to authorise first, so that I capture when the order ships.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> AUTH mode, <b>when</b> checkout is finished, <b>then</b> the order is authorised and waiting for capture.</li><li><b>Given</b> CAPTURE mode, <b>when</b> checkout is finished, <b>then</b> the order is Paid.</li></ul>
+      </article>
+      <article class="pbi" id="sez-3">
+        <header><span class="pid">SEZ-3</span><span class="prio should">Should have</span></header>
+        <h3>As a store owner, I want a minimum order value, so that Sezzle is not offered on small carts.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a minimum of 35.00, <b>when</b> the subtotal is 34.99, <b>then</b> Sezzle is not listed.</li><li><b>Given</b> two stores with different minimums, <b>when</b> I check out in each, <b>then</b> each uses its own.</li></ul>
+      </article>
+      <article class="pbi" id="sez-4">
+        <header><span class="pid">SEZ-4</span><span class="prio must">Must have</span></header>
+        <h3>As a developer, I want signed webhooks, so that only Sezzle can change a payment.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a webhook with an invalid HMAC-SHA256 signature, <b>when</b> it arrives, <b>then</b> it is rejected.</li><li><b>Given</b> the private key is saved, <b>when</b> I reopen the settings, <b>then</b> only a mask is shown.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#sez-1">SEZ-1</a></td><td data-l="What to do">Change a product option that costs more</td><td data-l="Expected result">The instalment amount follows</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#sez-2">SEZ-2</a></td><td data-l="What to do">Authorise, capture, then refund 10.00</td><td data-l="Expected result">The refund is recorded and the remainder is correct</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#sez-3">SEZ-3</a></td><td data-l="What to do">Set the cart exactly at the minimum</td><td data-l="Expected result">Sezzle is offered</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#sez-4">SEZ-4</a></td><td data-l="What to do">Send the same event twice</td><td data-l="Expected result">The second is ignored</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Production keys pass the connection test</li><li>Widget checked on product, category and cart pages</li><li>Capture mode agreed with the warehouse</li></ul></div><div><h3>What to measure</h3><ul><li>Orders paid with Sezzle</li><li>Average order value, Sezzle against other methods</li><li>Authorisations that expire before capture</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/sezzle-doc-8.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/sezzle-doc-8.webp" alt="Sezzle at checkout" loading="lazy"></a><figcaption>Sezzle at checkout</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/sezzle-doc-6.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/sezzle-doc-6.webp" alt="Plugin configuration" loading="lazy"></a><figcaption>Plugin configuration</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="buckaroo-payment.html"><span>Previous</span>Buckaroo Payment</a><a href="advance-payment-rules.html"><span>Next</span>Advance Payment Rules</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

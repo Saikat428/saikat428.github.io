@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klaviyo Integration Suite Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Sends customers, consent, catalog and order events from nopCommerce to Klaviyo. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/klaviyo-integration.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Data and marketing · nopCommerce plugin</p>
+    <h1>Klaviyo Integration Suite</h1>
+    <p class="line">Sends customers, consent, catalog and order events from nopCommerce to Klaviyo.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/klaviyo-integration-suite-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/klaviyo-integration-suite-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004494_klaviyo-integration-suite-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Klaviyo Integration Suite Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Marketing teams build Klaviyo campaigns from exported files that are old the next day. Worse, an import of past customers can place people on a marketing list they never agreed to join.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Marketing manager who builds segments and flows</li><li>Store admin who watches the sync</li><li>Customer whose consent has to be respected</li></ul></div><div><h3>Goals</h3><ul><li>Profiles, products and nine store events reach Klaviyo automatically</li><li>Lists and segments can be built from store roles and discounts</li><li>A failed sync can be seen and retried</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Writing or sending the campaigns. That happens in Klaviyo</li><li>Giving marketing consent on the customer&#x27;s behalf</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>Having a profile, being on a list and giving marketing consent are three separate facts. Changing one never changes another.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="kla-1">
+        <header><span class="pid">KLA-1</span><span class="prio must">Must have</span></header>
+        <h3>As a marketing manager, I want past orders sent to a separate list, so that old customers are not subscribed by accident.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a historical import, <b>when</b> profiles are created, <b>then</b> they go to the historical-order list only.</li><li><b>Given</b> a customer never subscribed, <b>when</b> their profile is created, <b>then</b> no consent is recorded.</li></ul>
+      </article>
+      <article class="pbi" id="kla-2">
+        <header><span class="pid">KLA-2</span><span class="prio must">Must have</span></header>
+        <h3>As a customer, I want my unsubscribe to reach Klaviyo, so that the emails stop.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> I unsubscribe in the store, <b>when</b> the queue runs, <b>then</b> Klaviyo receives the unsubscribe.</li><li><b>Given</b> Klaviyo is briefly unavailable, <b>when</b> the job fails, <b>then</b> it stays in the queue and is retried.</li></ul>
+      </article>
+      <article class="pbi" id="kla-3">
+        <header><span class="pid">KLA-3</span><span class="prio must">Must have</span></header>
+        <h3>As a marketing manager, I want store events, so that I can start flows from them.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a shopper starts checkout, <b>when</b> the event is processed, <b>then</b> Klaviyo shows Started Checkout.</li><li><b>Given</b> an order is refunded, <b>when</b> the event is processed, <b>then</b> Klaviyo shows Refunded Order.</li></ul>
+      </article>
+      <article class="pbi" id="kla-4">
+        <header><span class="pid">KLA-4</span><span class="prio should">Should have</span></header>
+        <h3>As a store admin, I want repeated syncs to be safe, so that I can run one again.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the catalog has not changed, <b>when</b> I sync again, <b>then</b> no duplicate products are created.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#kla-1">KLA-1</a></td><td data-l="What to do">Import a customer who never subscribed</td><td data-l="Expected result">Profile exists without consent</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#kla-2">KLA-2</a></td><td data-l="What to do">Block the API, unsubscribe, unblock</td><td data-l="Expected result">The unsubscribe arrives after the retry</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#kla-4">KLA-4</a></td><td data-l="What to do">Run the full catalog sync twice</td><td data-l="Expected result">The product count stays the same</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#kla-3">KLA-3</a></td><td data-l="What to do">Trigger the same event in two stores</td><td data-l="Expected result">Each goes to its own Klaviyo account</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Subscriber and historical lists are different</li><li>Queue task is running</li><li>Consent tested with a new signup</li></ul></div><div><h3>What to measure</h3><ul><li>Failed jobs in the queue</li><li>Delay between event and Klaviyo</li><li>Revenue Klaviyo credits to store events</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/klavio-doc-6.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/klavio-doc-6.webp" alt="Connection and list settings" loading="lazy"></a><figcaption>Connection and list settings</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/klavio-doc-8.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/klavio-doc-8.webp" alt="Synchronization runs" loading="lazy"></a><figcaption>Synchronization runs</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="azure-cdn-optimizer.html"><span>Previous</span>Azure CDN Image &amp; Asset Optimizer</a><a href="parts-finder.html"><span>Next</span>Parts Finder</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

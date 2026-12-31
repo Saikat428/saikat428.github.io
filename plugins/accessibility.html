@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="One panel where shoppers change text, colour, reading and input settings. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/accessibility.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">Storefront · nopCommerce plugin</p>
+    <h1>Accessibility</h1>
+    <p class="line">One panel where shoppers change text, colour, reading and input settings.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/accessibility-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/nopcommerce-accessibility-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004560_accessibility-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Accessibility Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Shoppers with low vision, dyslexia or limited hand control often cannot use a store comfortably in its default design. Store owners want to help but cannot rebuild their theme for each need.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Shopper who needs larger text, more contrast or speech</li><li>Shopper who uses a keyboard or voice</li><li>Store admin who decides which tools appear</li></ul></div><div><h3>Goals</h3><ul><li>Eleven ready-made profiles plus single settings</li><li>Choices are remembered on the next visit</li><li>No effect on the first page load</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Certifying a store against an accessibility law or standard</li><li>Saving a shopper&#x27;s settings to the customer record</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>Accessibility settings can reveal a disability. They stay in the shopper&#x27;s browser and are never written to the customer account.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="a11y-1">
+        <header><span class="pid">A11Y-1</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper with dyslexia, I want one profile to set everything, so that I do not have to adjust each option.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the panel is open, <b>when</b> I pick a profile, <b>then</b> its settings apply at once and the active options are highlighted.</li><li><b>Given</b> several options are on, <b>when</b> I choose Reset settings, <b>then</b> all of them return to the store default.</li></ul>
+      </article>
+      <article class="pbi" id="a11y-2">
+        <header><span class="pid">A11Y-2</span><span class="prio must">Must have</span></header>
+        <h3>As a returning shopper, I want my choices remembered, so that I set them only once.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> I changed text size, <b>when</b> I come back in the same browser, <b>then</b> the size is applied.</li><li><b>Given</b> I clear the site data, <b>when</b> I come back, <b>then</b> the default design is shown.</li></ul>
+      </article>
+      <article class="pbi" id="a11y-3">
+        <header><span class="pid">A11Y-3</span><span class="prio should">Should have</span></header>
+        <h3>As a shopper, I want to give commands by voice, so that I can browse without a mouse.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> I use Chrome, <b>when</b> I turn on voice commands, <b>then</b> a spoken command is carried out.</li><li><b>Given</b> my browser has no speech recognition, <b>when</b> I open the panel, <b>then</b> the tile says it is not available.</li></ul>
+      </article>
+      <article class="pbi" id="a11y-4">
+        <header><span class="pid">A11Y-4</span><span class="prio should">Should have</span></header>
+        <h3>As a store admin, I want to choose what appears, so that the panel fits my store.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> I hide the Reading section, <b>when</b> a shopper opens the panel, <b>then</b> it is missing.</li><li><b>Given</b> two stores with different settings, <b>when</b> I switch store, <b>then</b> each shows its own launcher position.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#a11y-1">A11Y-1</a></td><td data-l="What to do">Turn on two profiles, then reset</td><td data-l="Expected result">All settings are cleared</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#a11y-2">A11Y-2</a></td><td data-l="What to do">Change settings, sign out, sign in as another customer</td><td data-l="Expected result">Settings follow the browser, not the account</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#a11y-3">A11Y-3</a></td><td data-l="What to do">Use talk and type in a password field</td><td data-l="Expected result">Dictation is not offered</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#a11y-4">A11Y-4</a></td><td data-l="What to do">Publish only one language</td><td data-l="Expected result">The language row is hidden</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>Launcher does not cover the cart or chat button on a phone</li><li>Panel colours checked against the theme</li><li>Store page says what the tool does and does not do</li></ul></div><div><h3>What to measure</h3><ul><li>Visitors who open the panel</li><li>Most used profiles</li><li>Page load time before and after</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Products/02-storefront-launcher.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Products/02-storefront-launcher.webp" alt="Launcher on the storefront" loading="lazy"></a><figcaption>Launcher on the storefront</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Products/00-accessibility-main.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Products/00-accessibility-main.webp" alt="Panel with profiles and settings" loading="lazy"></a><figcaption>Panel with profiles and settings</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="power-bi.html"><span>Previous</span>Power BI Integration</a><a href="smartllms.html"><span>Next</span>SmartLLMs</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>

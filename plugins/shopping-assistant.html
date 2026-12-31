@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping Assistant Plugin: PRD, backlog and UAT | Saikat Sarkar</title>
+<meta name="description" content="Chat search that understands &quot;Lenovo laptops under $800&quot; and adds the result to the cart. Product brief, PBIs, acceptance criteria and test cases by Saikat Sarkar.">
+<link rel="canonical" href="https://saikat428.github.io/plugins/shopping-assistant.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="../">Saikat Sarkar</a><a href="../#plugins">All plugins</a></div></nav>
+<header class="top"><div class="wrap hero">
+  <div>
+    <p class="kind">AI and search · nopCommerce plugin</p>
+    <h1>Shopping Assistant</h1>
+    <p class="line">Chat search that understands &quot;Lenovo laptops under $800&quot; and adds the result to the cart.</p>
+    <dl><div><dt>My work</dt><dd>Requirements, backlog, UAT, product page (HTML and CSS) and documentation</dd></div><div><dt>Development</dt><dd>nopStation engineering team</dd></div></dl>
+    <p class="btns"><a class="btn primary" href="https://www.nop-station.com/shopping-assistant-plugin-for-nopcommerce" target="_blank" rel="noopener">Product page</a><a class="btn" href="https://www.nop-station.com/shopping-assistant-plugin-documentation" target="_blank" rel="noopener">Documentation</a></p>
+  </div>
+  <img class="shot" src="https://www.nop-station.com/images/thumbs/0004496_shopping-assistant-plugin-for-nopcommerce_800.gif" width="800" height="800" alt="Shopping Assistant Plugin by nopStation">
+</div></header>
+<main class="wrap body">
+  <aside><nav aria-label="On this page"><p>On this page</p><a href="#brief">Product brief (PRD)</a><a href="#backlog">Backlog (PBIs)</a><a href="#uat">UAT cases</a><a href="#release">Release and measures</a><a href="#screens">Screens</a></nav></aside>
+  <div class="doc">
+    <p class="note">This spec was prepared for the portfolio from the public product page and documentation. It is not an internal Brain Station 23 document. Amounts and limits in the criteria are examples.</p>
+    <section id="brief"><h2>Product brief (PRD)</h2>
+      <h3>Problem</h3><p>Keyword search fails when shoppers type what they need instead of a product name, or spell it wrong. They then have to learn the store&#x27;s categories and filters, or leave. Store owners also do not want live prices guessed by an AI model.</p>
+      <div class="two"><div><h3>Users</h3><ul><li>Shopper who describes a need in plain words</li><li>Merchandiser who decides what ranks first</li><li>Store admin who has to approve it before launch</li></ul></div><div><h3>Goals</h3><ul><li>Shoppers can search, narrow and buy without leaving the chat</li><li>Prices, stock and discounts always come from nopCommerce</li><li>It works without any paid cloud AI service</li></ul></div></div>
+      <h3>Out of scope</h3><ul><li>Taking payment inside the chat. The assistant hands over to the native cart</li><li>Making external AI a requirement. It is an option for better understanding and ranking</li></ul>
+      <div class="rule"><h3>The rule behind the design</h3><p>AI may help to understand the question or rank results. It never supplies a price, a stock level or a discount. If the AI service fails, rule-based search answers instead.</p></div>
+    </section>
+    <section id="backlog"><h2>Backlog (PBIs)</h2>
+      <article class="pbi" id="asst-1">
+        <header><span class="pid">ASST-1</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want to narrow results by replying, so that I do not have to start again.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> results for laptops, <b>when</b> I reply &quot;only Lenovo&quot;, <b>then</b> the brand is added and my earlier price limit stays.</li><li><b>Given</b> a brand filter is active, <b>when</b> I reply &quot;show HP instead&quot;, <b>then</b> the brand is replaced and not combined.</li></ul>
+      </article>
+      <article class="pbi" id="asst-2">
+        <header><span class="pid">ASST-2</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want typing mistakes understood, so that I still find the product.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a misspelled product word, <b>when</b> a close match exists in the catalog, <b>then</b> I see results or a &quot;Did you mean?&quot; prompt.</li><li><b>Given</b> nothing in the catalog is close, <b>when</b> I search, <b>then</b> I am told so and no unrelated products are shown.</li></ul>
+      </article>
+      <article class="pbi" id="asst-3">
+        <header><span class="pid">ASST-3</span><span class="prio must">Must have</span></header>
+        <h3>As a shopper, I want to choose options in the chat, so that I can add the right variant to my cart.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> a product with sizes, <b>when</b> I change size in Quick View, <b>then</b> the price updates before I add it.</li><li><b>Given</b> role or tier pricing applies to me, <b>when</b> a product card is shown, <b>then</b> it carries my price.</li></ul>
+      </article>
+      <article class="pbi" id="asst-4">
+        <header><span class="pid">ASST-4</span><span class="prio should">Should have</span></header>
+        <h3>As a store admin, I want a readiness checklist, so that I do not launch with an empty index.</h3>
+        <p class="lbl">Acceptance criteria</p>
+        <ul class="ac"><li><b>Given</b> the product index is not built, <b>when</b> I open Readiness, <b>then</b> it is listed as unfinished.</li><li><b>Given</b> an index is being rebuilt, <b>when</b> shoppers search, <b>then</b> the current index keeps answering until the new one is ready.</li></ul>
+      </article>
+    </section>
+    <section id="uat"><h2>UAT cases</h2><div class="tw"><table><thead><tr><th>Case</th><th>Covers</th><th>What to do</th><th>Expected result</th></tr></thead><tbody><tr><td data-l="Case">TC-1</td><td data-l="Covers"><a href="#asst-1">ASST-1</a></td><td data-l="What to do">Ask &quot;laptops under 800&quot;, then &quot;without black ones&quot;</td><td data-l="Expected result">Both limits apply to the second answer</td></tr><tr><td data-l="Case">TC-2</td><td data-l="Covers"><a href="#asst-2">ASST-2</a></td><td data-l="What to do">Search with two swapped letters in a brand name</td><td data-l="Expected result">The brand is recovered or suggested</td></tr><tr><td data-l="Case">TC-3</td><td data-l="Covers"><a href="#asst-3">ASST-3</a></td><td data-l="What to do">Sign in as a wholesale customer and repeat a search</td><td data-l="Expected result">Cards show wholesale prices</td></tr><tr><td data-l="Case">TC-4</td><td data-l="Covers"><a href="#asst-4">ASST-4</a></td><td data-l="What to do">Stop the external AI service and search</td><td data-l="Expected result">Rule-based results are returned</td></tr></tbody></table></div></section>
+    <section id="release"><h2>Release and measures</h2><div class="two"><div><h3>Before go-live</h3><ul class="chk"><li>All Readiness items are green</li><li>Shipping, returns and payment topics are mapped</li><li>Failed queries are reviewed in the first week</li></ul></div><div><h3>What to measure</h3><ul><li>Searches that end in add to cart</li><li>Failed queries per week</li><li>Conversations that need a second refinement</li></ul></div></div></section>
+    <section id="screens"><h2>Screens</h2><div class="shots"><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/shopping-doc-20.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/shopping-doc-20.webp" alt="Product results in the chat" loading="lazy"></a><figcaption>Product results in the chat</figcaption></figure><figure><a href="https://www.nop-station.com/images/uploaded/Documentations/shopping-doc-13.webp" target="_blank" rel="noopener"><img src="https://www.nop-station.com/images/uploaded/Documentations/shopping-doc-13.webp" alt="Readiness dashboard before launch" loading="lazy"></a><figcaption>Readiness dashboard before launch</figcaption></figure></div></section>
+    <nav class="pn" aria-label="Other plugins"><a href="booking-suite.html"><span>Previous</span>Booking Suite</a><a href="single-sign-on.html"><span>Next</span>Single Sign-On</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© 2026 Saikat Sarkar · <a href="mailto:saikatsarkarjoy@gmail.com">saikatsarkarjoy@gmail.com</a></div></footer>
+</body>
+</html>
