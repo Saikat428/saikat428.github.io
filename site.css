@@ -124,8 +124,12 @@ a:hover>.pub-link svg,.case:hover .pub-link svg,.proj-link:hover svg:last-child{
 .job{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:20px 56px}
 .job+.job{margin-top:56px;padding-top:56px;border-top:2px solid var(--line)}
 .when{font-size:16px;color:var(--muted)}
-.when strong{display:block;font:700 25px/1.15 "Bricolage Grotesque",sans-serif;color:var(--ink);margin-bottom:8px}
+.when strong{display:block;font:700 25px/1.15 "Bricolage Grotesque",sans-serif;color:var(--ink);margin-bottom:4px}
+.when .co{display:block;font-weight:600;color:var(--ink);margin:0 0 2px}
 .when .in{position:sticky;top:90px}
+.cologo{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 14px;line-height:0}
+.cologo img{height:20px;width:auto;display:block}
+[data-theme="dark"] .cologo{background:#fff}
 .grp{display:grid;gap:36px}
 .grp h3{font-size:20px;font-weight:700;margin-bottom:12px}
 .job li{margin-bottom:10px;max-width:72ch}
